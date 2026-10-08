@@ -31,19 +31,38 @@ export const accountApi = {
     }),
 };
 export const cartApi = {
-  get: () => request<Cart>('/cart'),
-  addItem: (body: { productId: string; qty: number }) =>
-    request<Cart>('/cart/items', {
+  get: async (): Promise<Cart> => {
+    const cart = await request<
+      Omit<Cart, 'items'> & {
+        items: (Omit<Cart['items'][number], 'productName'> & { name: string })[];
+      }
+    >('/cart');
+    return {
+      ...cart,
+      items: cart.items.map(({ name, ...item }) => ({
+        ...item,
+        productName: name,
+      })),
+    };
+  },
+  addItem: async (body: { productId: string; qty: number }) => {
+    await request<unknown>('/cart/items', {
       method: 'POST',
       data: body,
-    }),
-  updateItem: (id: string, body: { qty: number }) =>
-    request<Cart>(`/cart/items/${encodeId(id)}`, {
+    });
+    return cartApi.get();
+  },
+  updateItem: async (id: string, body: { qty: number }) => {
+    await request<unknown>(`/cart/items/${encodeId(id)}`, {
       method: 'PATCH',
       data: body,
-    }),
-  removeItem: (id: string) =>
-    request<Cart>(`/cart/items/${encodeId(id)}`, { method: 'DELETE' }),
+    });
+    return cartApi.get();
+  },
+  removeItem: async (id: string) => {
+    await request<void>(`/cart/items/${encodeId(id)}`, { method: 'DELETE' });
+    return cartApi.get();
+  },
   clear: () => request('/cart', { method: 'DELETE' }),
 };
 export default accountApi;

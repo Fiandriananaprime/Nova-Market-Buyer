@@ -55,13 +55,13 @@ export async function request<T>(
 export async function getCsrfToken() {
   if (csrfToken) return csrfToken;
   try {
-    const response = await axios.get<{ token?: string }>(
-      `${API_URL}/auth/csrf`,
+    const response = await axios.get<{ csrfToken?: string }>(
+      `${API_URL}/auth/access/csrf`,
       {
         withCredentials: true,
       },
     );
-    csrfToken = response.data.token || null;
+    csrfToken = response.data.csrfToken || null;
   } catch {
     csrfToken = null;
   }

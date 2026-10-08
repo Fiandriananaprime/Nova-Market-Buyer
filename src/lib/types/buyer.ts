@@ -43,8 +43,6 @@ export type CartItem = {
 export type Cart = {
   items: CartItem[];
   subtotal: number;
-  deliveryFee: number;
-  total: number;
 };
 export type Notification = {
   id: string;

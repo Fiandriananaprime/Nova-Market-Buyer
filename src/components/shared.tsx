@@ -47,16 +47,16 @@ export const Button = ({
   ...props
 }: ButtonProps) => {
   const variants = {
-    dark: 'bg-[var(--color-smart-blue-950)] text-white hover:bg-[var(--color-smart-blue-800)]',
-    light: 'bg-[var(--color-parchment-50)] text-[var(--color-smart-blue-950)]',
+    dark: 'bg-[linear-gradient(135deg,var(--color-smart-blue-700),var(--color-smart-blue-950))] text-white shadow-[0_12px_25px_rgba(11,23,51,0.22)] hover:-translate-y-0.5 hover:shadow-[0_18px_32px_rgba(11,23,51,0.26)]',
+    light: 'bg-[var(--color-parchment-50)] text-[var(--color-smart-blue-950)] shadow-[0_8px_20px_rgba(15,23,42,0.04)] hover:bg-[var(--color-parchment-100)]',
     outline:
-      'border-[var(--color-parchment-200)] bg-transparent text-[var(--color-smart-blue-950)] hover:border-[var(--color-smart-blue-950)]',
+      'border border-[rgba(19,31,52,0.12)] bg-white/70 text-[var(--color-smart-blue-950)] hover:border-[rgba(19,31,52,0.18)] hover:bg-white',
     ghost:
-      'bg-transparent text-[var(--color-smart-blue-800)] hover:text-[var(--color-black-700)]',
+      'bg-transparent text-[var(--color-smart-blue-800)] hover:bg-[rgba(78,136,255,0.06)] hover:text-[var(--color-black-700)]',
   } as const;
   return (
     <UI.Button
-      className={`inline-flex items-center justify-center gap-[11px] rounded-[4px] border border-transparent px-[19px] py-[13px] text-[12px] font-bold tracking-[0.015em] whitespace-nowrap transition-[transform,background,border-color] duration-200 hover:-translate-y-0.5 ${variants[variant]} ${className}`}
+      className={`inline-flex items-center justify-center gap-[11px] rounded-[12px] border border-transparent px-[19px] py-[13px] text-[12px] font-bold tracking-[0.015em] whitespace-nowrap transition-all duration-200 ${variants[variant]} ${className}`}
       {...props}
     >
       {children}
@@ -143,22 +143,22 @@ export const SectionTitle = ({
   link?: string;
 }) => {
   return (
-  <div className="mb-8 flex items-end justify-between gap-[25px]">
+    <div className="mb-8 flex items-end justify-between gap-[25px]">
       <div>
-      {eyebrow && (
-        <div className="mb-2 font-['Manrope'] text-[10px] font-extrabold tracking-[0.19em] text-[var(--color-black-800)] uppercase">
-          {eyebrow}
-        </div>
-      )}
-      <UI.H2 className="m-0 font-['Playfair_Display'] text-[clamp(30px,3vw,44px)] font-normal leading-tight tracking-[-0.035em]">
-        {title}
-      </UI.H2>
-    </div>
-    {to && (
-      <Link
-        className="inline-flex items-center gap-2 border-b border-current pb-1 text-[12px] font-bold hover:text-[var(--color-black-700)]"
-        to={to}
-      >
+        {eyebrow && (
+          <div className="mb-2 font-['Manrope'] text-[10px] font-extrabold tracking-[0.19em] text-[var(--color-black-800)] uppercase">
+            {eyebrow}
+          </div>
+        )}
+        <UI.H2 className="m-0 font-['Playfair_Display'] text-[clamp(30px,3vw,44px)] font-normal leading-tight tracking-[-0.035em] text-[var(--color-smart-blue-950)]">
+          {title}
+        </UI.H2>
+      </div>
+      {to && (
+        <Link
+          className="inline-flex items-center gap-2 rounded-full border border-[rgba(19,31,52,0.08)] bg-white/60 px-3 py-2 text-[12px] font-bold text-[var(--color-smart-blue-950)] shadow-[0_8px_18px_rgba(15,23,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[rgba(19,31,52,0.16)]"
+          to={to}
+        >
           {link}
           <ArrowRight size={17} />
         </Link>
@@ -388,7 +388,7 @@ export const FavoriteButton = ({ id }: { id: string }) => {
   const active = favorites.includes(id);
   return (
     <UI.Button
-      className={`grid size-9 place-items-center rounded-full border-0 bg-[var(--color-surface)] text-[var(--color-smart-blue-950)] transition-transform duration-200 hover:scale-110 ${active ? 'text-[var(--color-smart-blue-600)]' : ''}`}
+      className={`grid size-9 place-items-center rounded-full border border-[rgba(15,23,42,0.08)] bg-[rgba(255,255,255,0.9)] text-[var(--color-smart-blue-950)] shadow-[0_10px_24px_rgba(15,23,42,0.12)] backdrop-blur-sm transition-all duration-200 hover:scale-110 ${active ? 'text-[var(--color-smart-blue-600)]' : ''}`}
       aria-label={active ? 'Retirer des favoris' : 'Ajouter aux favoris'}
       aria-pressed={active}
       onClick={(e) => {
@@ -405,37 +405,59 @@ export const FavoriteButton = ({ id }: { id: string }) => {
 export const ProductCard = ({ product }: { product: ProductSummary }) => {
   const { add } = useShop();
   return (
-    <article className="min-w-0 bg-white pb-[3px] transition-transform duration-200 hover:-translate-y-1">
-      <div className="relative aspect-[0.94] overflow-hidden bg-[var(--color-parchment-50)]">
+    <article className="group min-w-0 overflow-hidden rounded-[22px] border border-[rgba(19,31,52,0.06)] bg-[rgba(255,255,255,0.82)] p-2.5 shadow-[0_12px_28px_rgba(15,23,42,0.05)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(15,23,42,0.14)]">
+      <div className="relative aspect-[0.94] overflow-hidden rounded-[18px] bg-[var(--color-parchment-50)]">
         <Link
           to={`/products/${product.id}`}
           aria-label={`Voir ${product.name}`}
+          className="block h-full"
         >
           <img
-            className="block h-full w-full object-cover transition-transform duration-500 hover:scale-[1.045]"
+            className="block h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.06]"
             src={imageUrl(product.images)}
             alt={product.name}
             loading="lazy"
           />
         </Link>
         {product.tags[0] && (
-          <span className="absolute top-3.5 left-3.5 bg-[var(--color-surface)] px-2.5 py-2 text-[9px] font-extrabold tracking-[0.04em] text-[var(--color-smart-blue-950)]">{product.tags[0]}</span>
+          <span className="absolute top-3 left-3 rounded-full bg-[rgba(255,255,255,0.86)] px-2.5 py-1.5 text-[9px] font-extrabold tracking-[0.06em] text-[var(--color-smart-blue-950)] shadow-sm backdrop-blur-sm">
+            {product.tags[0]}
+          </span>
         )}
-        <FavoriteButton id={product.id} />
+        <div className="absolute right-3 top-3">
+          <FavoriteButton id={product.id} />
+        </div>
       </div>
-      <div className="px-[3px] pt-[17px] pb-[9px]">
-        <div className="mb-1.5 text-[10px] font-extrabold tracking-[0.08em] text-[var(--color-black-800)] uppercase">{product.brand}</div>
-        <Link className="block min-h-[50px] font-['Playfair_Display'] text-[18px] font-medium leading-[1.38] hover:text-[var(--color-black-800)]" to={`/products/${product.id}`}>
+      <div className="px-1 pt-4 pb-1">
+        <div className="mb-1.5 text-[10px] font-extrabold tracking-[0.08em] text-[var(--color-black-800)] uppercase">
+          {product.brand}
+        </div>
+        <Link className="block min-h-[52px] font-['Playfair_Display'] text-[18px] font-medium leading-[1.34] text-[var(--color-smart-blue-950)] transition-colors duration-200 hover:text-[var(--color-black-700)]" to={`/products/${product.id}`}>
           {product.name}
         </Link>
-        <Stars rating={product.rating} count={product.reviewsCount} />
-        <div className="mt-[15px] flex items-end justify-between gap-2.5">
+        <div className="mt-2 flex items-center justify-between gap-2">
+          <Stars rating={product.rating} count={product.reviewsCount} />
+          {product.stock ? (
+            <span className="rounded-full bg-[rgba(12,122,96,0.08)] px-2 py-1 text-[9px] font-bold uppercase tracking-[0.08em] text-[var(--color-black-800)]">
+              En stock
+            </span>
+          ) : (
+            <span className="rounded-full bg-[rgba(144,102,59,0.08)] px-2 py-1 text-[9px] font-bold uppercase tracking-[0.08em] text-[var(--color-parchment-700)]">
+              Rupture
+            </span>
+          )}
+        </div>
+        <div className="mt-4 flex items-end justify-between gap-2.5">
           <div>
-            <strong className="block font-['Manrope'] text-[16px] font-extrabold">{money(product.price)}</strong>
-            <span className="mt-1 block text-[11px] text-[var(--color-ink-faint)]">{product.storeName}</span>
+            <strong className="block font-['Manrope'] text-[18px] font-extrabold leading-none text-[var(--color-smart-blue-950)]">
+              {money(product.price)}
+            </strong>
+            <span className="mt-1 block text-[11px] text-[var(--color-ink-faint)]">
+              {product.storeName}
+            </span>
           </div>
           <UI.Button
-            className="grid size-[38px] flex-none place-items-center border-0 bg-[var(--color-smart-blue-950)] text-white transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[var(--color-black-800)]"
+            className="grid size-[40px] flex-none place-items-center rounded-full border-0 bg-[linear-gradient(135deg,var(--color-smart-blue-700),var(--color-smart-blue-950))] p-0 text-white shadow-[0_14px_24px_rgba(11,23,51,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_26px_rgba(11,23,51,0.24)]"
             aria-label={`Ajouter ${product.name} au panier`}
             onClick={() => add(product.id)}
             disabled={!product.stock}
@@ -458,17 +480,18 @@ export const ProductGrid = ({ items }: { items: ProductSummary[] }) => {
 };
 export const StoreCard = ({ store }: { store: Store }) => {
   return (
-    <Link className="border border-[var(--color-parchment-200)] bg-white transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_36px_var(--color-shadow-soft)]" to={`/stores/${store.id}`}>
-      <div className="h-[145px] overflow-hidden rounded-[2px]">
-        <img className="h-full w-full object-cover" src={store.coverUrl} alt="" loading="lazy" />
+    <Link className="group block overflow-hidden rounded-[24px] border border-[rgba(19,31,52,0.08)] bg-white/80 shadow-[0_12px_28px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(15,23,42,0.12)]" to={`/stores/${store.id}`}>
+      <div className="relative h-[160px] overflow-hidden">
+        <img className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]" src={store.coverUrl} alt="" loading="lazy" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_30%,rgba(11,23,51,0.3))]" />
       </div>
-      <div className="relative px-[22px] pb-[19px]">
-        <img className="relative -mt-6 size-[58px] rounded-full border-4 border-white object-cover" src={store.logoUrl} alt="" />
+      <div className="relative px-[22px] pb-[19px] pt-0">
+        <img className="relative -mt-7 size-[60px] rounded-full border-4 border-white object-cover shadow-[0_12px_22px_rgba(15,23,42,0.14)]" src={store.logoUrl} alt="" />
         <div className="mt-2.5">
-          <UI.H3 className="flex items-center gap-1 text-[17px] font-semibold">
+          <UI.H3 className="flex items-center gap-1 text-[17px] font-semibold text-[var(--color-smart-blue-950)]">
             {store.name}{' '}
             {store.verified && (
-              <ShieldCheck size={16} aria-label="Boutique vérifiée" />
+              <ShieldCheck size={16} className="text-[var(--color-black-800)]" aria-label="Boutique vérifiée" />
             )}
           </UI.H3>
           <span className="text-[11px] text-[var(--color-ink-faint)]">{store.location}</span>
@@ -477,7 +500,7 @@ export const StoreCard = ({ store }: { store: Store }) => {
           <Stars rating={store.rating} count={store.reviewsCount} />
           <span>{store.productsCount} produits</span>
         </div>
-        <span className="mt-4 flex items-center gap-2 text-[11px] font-bold">
+        <span className="mt-4 inline-flex items-center gap-2 text-[11px] font-bold text-[var(--color-smart-blue-950)]">
           Découvrir la boutique <ArrowRight size={16} />
         </span>
       </div>
@@ -487,32 +510,122 @@ export const StoreCard = ({ store }: { store: Store }) => {
 export const SearchBox = ({ hero = false }: { hero?: boolean }) => {
   const navigate = useNavigate();
   const [value, setValue] = useState('');
+  const [demoText, setDemoText] = useState('');
+  const [userInteracted, setUserInteracted] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
+
+  useEffect(() => {
+    if (!hero) return;
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const updatePreference = () => setReducedMotion(mediaQuery.matches);
+    updatePreference();
+    mediaQuery.addEventListener('change', updatePreference);
+    return () => mediaQuery.removeEventListener('change', updatePreference);
+  }, [hero]);
+
+  useEffect(() => {
+    if (!hero || userInteracted || reducedMotion) return;
+
+    const searches = [
+      'chaussures tendance',
+      'lunettes de soleil',
+      'ordinateur gaming',
+      'casque sans fil',
+      'machine à café',
+    ];
+    setDemoText('');
+    let timeout = 0;
+    let searchIndex = 0;
+    let characterIndex = 0;
+    let deleting = false;
+
+    const tick = () => {
+      const search = searches[searchIndex];
+      characterIndex += deleting ? -1 : 1;
+      setDemoText(search.slice(0, characterIndex));
+
+      if (!deleting && characterIndex === search.length) {
+        deleting = true;
+        timeout = window.setTimeout(tick, 1500);
+        return;
+      }
+
+      if (deleting && characterIndex === 0) {
+        deleting = false;
+        searchIndex = (searchIndex + 1) % searches.length;
+        timeout = window.setTimeout(tick, 520);
+        return;
+      }
+
+      timeout = window.setTimeout(
+        tick,
+        deleting ? 42 + Math.random() * 38 : 76 + Math.random() * 72,
+      );
+    };
+
+    timeout = window.setTimeout(tick, 1050);
+    return () => window.clearTimeout(timeout);
+  }, [hero, reducedMotion, userInteracted]);
+
+  const stopDemo = () => {
+    if (!hero || userInteracted) return;
+    setUserInteracted(true);
+    setDemoText('');
+  };
+
   return (
     <form
-      className={`flex items-center gap-3 rounded-[5px] border border-[var(--color-parchment-200)] bg-white p-[6px] pl-[17px] [&_input]:min-w-0 [&_input]:flex-1 [&_input]:border-0 [&_input]:bg-transparent [&_input]:text-[12px] [&_input]:outline-none ${hero ? 'max-w-[530px] shadow-[0_10px_30px_var(--color-shadow-medium)] max-[800px]:w-full' : ''}`}
+      className={`flex items-center gap-3 rounded-[18px] border border-[rgba(19,31,52,0.08)] bg-white/85 p-[6px] pl-[17px] shadow-[0_18px_34px_rgba(15,23,42,0.08)] backdrop-blur-sm transition-[border-color,box-shadow,background-color] duration-300 hover:border-[rgba(19,31,52,0.16)] hover:shadow-[0_20px_36px_rgba(15,23,42,0.1)] focus-within:border-[rgba(78,136,255,0.4)] focus-within:bg-white focus-within:shadow-[0_20px_38px_rgba(78,136,255,0.16)] [&_input]:min-w-0 [&_input]:border-0 [&_input]:bg-transparent [&_input]:text-[12px] [&_input]:text-[var(--color-smart-blue-950)] [&_input]:outline-none ${hero ? 'max-w-[530px] max-[800px]:w-full' : ''}`}
       onSubmit={(e) => {
         e.preventDefault();
         navigate(`/explore?search=${encodeURIComponent(value)}`);
       }}
     >
-      <Search size={19} />
-      <UI.Input
-        aria-label="Rechercher un produit"
-        placeholder="Rechercher une pièce, une marque, une envie..."
-        value={value}
-        onChange={(e) => setValue(e.target.value)}
+      <Search
+        size={18}
+        aria-hidden="true"
+        className={`shrink-0 text-[var(--color-ink-muted)] ${hero ? 'nova-search__icon' : ''}`}
       />
+      <div className="relative min-w-0 flex-1">
+        <UI.Input
+          aria-label="Rechercher un produit"
+          placeholder={
+            hero && !userInteracted && !reducedMotion
+              ? ''
+              : 'Rechercher une pièce, une marque, une envie...'
+          }
+          value={value}
+          onFocus={stopDemo}
+          onChange={(e) => {
+            stopDemo();
+            setValue(e.target.value);
+          }}
+          className="w-full"
+        />
+        {hero && demoText && !userInteracted && !reducedMotion && !value && (
+          <span
+            className="nova-search__demo"
+            aria-hidden="true"
+          >
+            {demoText}
+          </span>
+        )}
+      </div>
       {value && (
         <UI.Button
           type="button"
-          className="grid place-items-center border-0 bg-transparent"
+          className="grid place-items-center rounded-full border-0 bg-transparent p-1 text-[var(--color-ink-muted)] hover:bg-[rgba(11,23,51,0.04)]"
           aria-label="Effacer la recherche"
           onClick={() => setValue('')}
         >
           <X size={16} />
         </UI.Button>
       )}
-      <UI.Button type="submit" className="flex items-center gap-[7px] rounded-[3px] border-0 bg-[var(--color-smart-blue-950)] px-3.5 py-3 text-[11px] font-bold text-white">
+      <UI.Button type="submit" className="flex items-center gap-[7px] rounded-[12px] border-0 bg-[linear-gradient(135deg,var(--color-smart-blue-600),var(--color-smart-blue-950))] px-3.5 py-3 text-[11px] font-bold text-white shadow-[0_14px_22px_rgba(11,23,51,0.18)]">
         Rechercher <ArrowRight size={16} />
       </UI.Button>
     </form>

@@ -32,65 +32,65 @@ export const AppShell = () => {
         </span>
         <span>Fait avec amour à Madagascar</span>
       </div>
-      <header className="relative z-20 h-[86px] border-b border-[var(--color-parchment-100)] bg-[var(--color-surface)] shadow-[0_1px_0_var(--color-shadow-faint)] max-[800px]:h-[68px]">
-        <div className="mx-auto flex h-full w-[calc(100%-64px)] max-w-[1360px] items-center gap-[54px] max-[1100px]:gap-[25px] max-[800px]:w-[calc(100%-40px)]">
+      <header className="sticky top-0 z-30 border-b border-[rgba(19,31,52,0.09)] bg-[rgba(255,253,251,0.82)] shadow-[0_10px_28px_rgba(15,23,42,0.06)] backdrop-blur-xl max-[800px]:h-[68px]">
+        <div className="mx-auto flex h-[86px] w-[calc(100%-64px)] max-w-[1360px] items-center gap-[54px] max-[1100px]:gap-[25px] max-[800px]:h-[68px] max-[800px]:w-[calc(100%-40px)]">
           <Link
             to="/"
-            className="flex h-[60px] w-[172px] flex-none items-center overflow-hidden max-[800px]:w-[145px]"
+            className="flex h-[60px] w-[172px] flex-none items-center overflow-hidden rounded-xl max-[800px]:w-[145px]"
             aria-label="NovaMarket accueil"
           >
-            <img src={logo} alt="NovaMarket" />
+            <img src={logo} alt="NovaMarket" className="transition-transform duration-300 hover:scale-[1.03]" />
           </Link>
           <nav
             className="flex h-full items-center gap-[33px] max-[800px]:hidden"
             aria-label="Navigation principale"
           >
-            <NavLink className="relative flex h-full items-center whitespace-nowrap text-[13px] font-bold text-[var(--color-ink-navigation)] transition-colors hover:text-[var(--color-smart-blue-950)] [&.active]:text-[var(--color-smart-blue-950)] [&.active]:after:absolute [&.active]:after:right-0 [&.active]:after:bottom-0 [&.active]:after:left-0 [&.active]:after:h-0.5 [&.active]:after:bg-[var(--color-black-700)]" to="/" end>
+            <NavLink className="relative flex h-full items-center whitespace-nowrap text-[13px] font-bold text-[var(--color-ink-navigation)] transition-all duration-200 hover:text-[var(--color-smart-blue-950)] [&.active]:text-[var(--color-smart-blue-950)] [&.active]:after:absolute [&.active]:after:right-0 [&.active]:after:bottom-0 [&.active]:after:left-0 [&.active]:after:h-0.5 [&.active]:after:bg-[var(--color-smart-blue-700)] [&.active]:after:rounded-full" to="/" end>
               Accueil
             </NavLink>
-            <NavLink className="relative flex h-full items-center whitespace-nowrap text-[13px] font-bold text-[var(--color-ink-navigation)] transition-colors hover:text-[var(--color-smart-blue-950)] [&.active]:text-[var(--color-smart-blue-950)] [&.active]:after:absolute [&.active]:after:right-0 [&.active]:after:bottom-0 [&.active]:after:left-0 [&.active]:after:h-0.5 [&.active]:after:bg-[var(--color-black-700)]" to="/explore">Explorer</NavLink>
-            <NavLink className="relative flex h-full items-center whitespace-nowrap text-[13px] font-bold text-[var(--color-ink-navigation)] transition-colors hover:text-[var(--color-smart-blue-950)] [&.active]:text-[var(--color-smart-blue-950)] [&.active]:after:absolute [&.active]:after:right-0 [&.active]:after:bottom-0 [&.active]:after:left-0 [&.active]:after:h-0.5 [&.active]:after:bg-[var(--color-black-700)]" to="/categories">Catégories</NavLink>
-            <NavLink className="relative flex h-full items-center whitespace-nowrap text-[13px] font-bold text-[var(--color-ink-navigation)] transition-colors hover:text-[var(--color-smart-blue-950)] [&.active]:text-[var(--color-smart-blue-950)] [&.active]:after:absolute [&.active]:after:right-0 [&.active]:after:bottom-0 [&.active]:after:left-0 [&.active]:after:h-0.5 [&.active]:after:bg-[var(--color-black-700)]" to="/stores">Boutiques</NavLink>
+            <NavLink className="relative flex h-full items-center whitespace-nowrap text-[13px] font-bold text-[var(--color-ink-navigation)] transition-all duration-200 hover:text-[var(--color-smart-blue-950)] [&.active]:text-[var(--color-smart-blue-950)] [&.active]:after:absolute [&.active]:after:right-0 [&.active]:after:bottom-0 [&.active]:after:left-0 [&.active]:after:h-0.5 [&.active]:after:bg-[var(--color-smart-blue-700)] [&.active]:after:rounded-full" to="/explore">Explorer</NavLink>
+            <NavLink className="relative flex h-full items-center whitespace-nowrap text-[13px] font-bold text-[var(--color-ink-navigation)] transition-all duration-200 hover:text-[var(--color-smart-blue-950)] [&.active]:text-[var(--color-smart-blue-950)] [&.active]:after:absolute [&.active]:after:right-0 [&.active]:after:bottom-0 [&.active]:after:left-0 [&.active]:after:h-0.5 [&.active]:after:bg-[var(--color-smart-blue-700)] [&.active]:after:rounded-full" to="/categories">Catégories</NavLink>
+            <NavLink className="relative flex h-full items-center whitespace-nowrap text-[13px] font-bold text-[var(--color-ink-navigation)] transition-all duration-200 hover:text-[var(--color-smart-blue-950)] [&.active]:text-[var(--color-smart-blue-950)] [&.active]:after:absolute [&.active]:after:right-0 [&.active]:after:bottom-0 [&.active]:after:left-0 [&.active]:after:h-0.5 [&.active]:after:bg-[var(--color-smart-blue-700)] [&.active]:after:rounded-full" to="/stores">Boutiques</NavLink>
           </nav>
-          <div className="ml-auto flex items-center gap-4">
-            <Link className="flex items-center gap-2.5 border-r border-[var(--color-parchment-200)] pr-[22px] text-[12px] text-[var(--color-ink-subtle)] max-[800px]:[&>span]:hidden" to="/explore">
-              <Search size={19} />
+          <div className="ml-auto flex items-center gap-3">
+            <Link className="flex items-center gap-2.5 rounded-full border border-[rgba(19,31,52,0.09)] bg-[rgba(255,255,255,0.65)] px-3.5 py-2.5 text-[12px] text-[var(--color-ink-subtle)] transition-colors hover:border-[rgba(19,31,52,0.18)] hover:text-[var(--color-smart-blue-950)] max-[800px]:[&>span]:hidden" to="/explore">
+              <Search size={18} />
               <span>Rechercher</span>
             </Link>
             <Link
-              className="relative grid size-[34px] place-items-center text-[var(--color-smart-blue-950)] hover:text-[var(--color-black-700)] max-[800px]:hidden"
+              className="relative grid size-[38px] place-items-center rounded-full border border-[rgba(19,31,52,0.08)] bg-white/70 text-[var(--color-smart-blue-950)] transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--color-black-700)] max-[800px]:hidden"
               to="/favorites"
               aria-label="Favoris"
             >
               <Heart
-                size={21}
+                size={19}
                 fill={favorites.length ? 'currentColor' : 'none'}
               />
             </Link>
             <Link
-              className="relative grid size-[34px] place-items-center text-[var(--color-smart-blue-950)] hover:text-[var(--color-black-700)] max-[800px]:hidden"
+              className="relative grid size-[38px] place-items-center rounded-full border border-[rgba(19,31,52,0.08)] bg-white/70 text-[var(--color-smart-blue-950)] transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--color-black-700)] max-[800px]:hidden"
               to="/notifications"
               aria-label="Notifications"
             >
-              <Bell size={21} />
+              <Bell size={19} />
               {unread > 0 && (
-                <span className="absolute top-px right-0 size-2 rounded-full bg-[var(--color-black-700)]" />
+                <span className="absolute top-1 right-1 size-2.5 rounded-full bg-[var(--color-smart-blue-600)] ring-2 ring-white" />
               )}
             </Link>
             <Link
-              className="relative grid size-[34px] place-items-center text-[var(--color-smart-blue-950)] hover:text-[var(--color-black-700)]"
+              className="relative grid size-[38px] place-items-center rounded-full border border-[rgba(19,31,52,0.08)] bg-white/70 text-[var(--color-smart-blue-950)] transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--color-black-700)]"
               to="/cart"
               aria-label={`Panier, ${count} articles`}
             >
-              <ShoppingBag size={21} />
-              {count > 0 && <span className="absolute -top-1 -right-2 grid size-[17px] place-items-center rounded-full bg-[var(--color-smart-blue-950)] text-[10px] text-white">{count}</span>}
+              <ShoppingBag size={19} />
+              {count > 0 && <span className="absolute -top-1 -right-1 grid size-[16px] place-items-center rounded-full bg-[var(--color-smart-blue-600)] text-[9px] font-bold text-white shadow-md">{count}</span>}
             </Link>
-            <Link className="flex items-center gap-2.5 rounded-[30px] border border-[var(--color-parchment-200)] px-[15px] py-2.5 text-[12px] font-bold whitespace-nowrap hover:border-[var(--color-smart-blue-950)] max-[800px]:hidden" to="/account">
+            <Link className="flex items-center gap-2.5 rounded-full border border-[rgba(19,31,52,0.09)] bg-[rgba(255,255,255,0.7)] px-[15px] py-2.5 text-[12px] font-bold whitespace-nowrap text-[var(--color-smart-blue-950)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[rgba(19,31,52,0.2)] max-[800px]:hidden" to="/account">
               <UserRound size={18} />
               <span>Mon compte</span>
             </Link>
             <UI.Button
-              className="relative hidden size-[34px] place-items-center text-[var(--color-smart-blue-950)] hover:text-[var(--color-black-700)] max-[800px]:grid"
+              className="relative hidden size-[38px] place-items-center rounded-full border border-[rgba(19,31,52,0.08)] bg-white/70 px-0 py-0 text-[var(--color-smart-blue-950)] hover:text-[var(--color-black-700)] max-[800px]:grid"
               aria-label="Ouvrir le menu"
               onClick={() => setMobileMenu(!mobileMenu)}
             >
@@ -119,38 +119,38 @@ export const AppShell = () => {
       <main>
         <Outlet />
       </main>
-      <footer className="bg-[var(--color-smart-blue-950)] pt-[68px] pb-0 text-[var(--color-ink-footer)] max-[800px]:pb-[70px]">
+      <footer className="bg-[linear-gradient(180deg,#0b1733_0%,#091827_100%)] pt-[68px] pb-0 text-[var(--color-ink-footer)] max-[800px]:pb-[70px]">
         <div className="mx-auto grid w-[calc(100%-64px)] max-w-[1360px] grid-cols-[2.2fr_1fr_1fr_1.2fr] gap-[60px] pb-[60px] max-[800px]:w-[calc(100%-40px)] max-[800px]:grid-cols-1 max-[800px]:gap-8">
           <div>
-            <img className="w-[180px] rounded-[2px] bg-[var(--color-surface)] p-1" src={logo} alt="NovaMarket" />
-            <p className="max-w-[290px]">
+            <img className="w-[180px] rounded-[14px] bg-white/10 p-2 shadow-[0_18px_40px_rgba(0,0,0,0.2)]" src={logo} alt="NovaMarket" />
+            <p className="mt-5 max-w-[290px] text-[13px] leading-[1.8] text-[var(--color-ink-footer-muted)]">
               Un marché d'idées, de découvertes et de belles histoires. Le
               meilleur de Madagascar, à portée de clic.
             </p>
             <img
-              className="mt-[22px] w-[98px] rounded-[2px] bg-white"
+              className="mt-[22px] w-[98px] rounded-[10px] bg-white/10 p-2"
               src={signature}
               alt="Signature Nova"
             />
           </div>
           <div>
-            <UI.H3 className="mt-[3px] mb-6 text-[13px] text-white">Découvrir</UI.H3>
-            <Link className="mb-[9px] block text-[12px] leading-[1.85] text-[var(--color-ink-footer-muted)] hover:text-[var(--color-black-300)]" to="/explore">Tous les produits</Link>
-            <Link className="mb-[9px] block text-[12px] leading-[1.85] text-[var(--color-ink-footer-muted)] hover:text-[var(--color-black-300)]" to="/categories">Catégories</Link>
-            <Link className="mb-[9px] block text-[12px] leading-[1.85] text-[var(--color-ink-footer-muted)] hover:text-[var(--color-black-300)]" to="/stores">Boutiques</Link>
-            <Link className="mb-[9px] block text-[12px] leading-[1.85] text-[var(--color-ink-footer-muted)] hover:text-[var(--color-black-300)]" to="/favorites">Mes favoris</Link>
+            <UI.H3 className="mt-[3px] mb-6 text-[13px] font-bold uppercase tracking-[0.12em] text-white">Découvrir</UI.H3>
+            <Link className="mb-[9px] block text-[12px] leading-[1.85] text-[var(--color-ink-footer-muted)] transition-colors hover:text-[var(--color-black-300)]" to="/explore">Tous les produits</Link>
+            <Link className="mb-[9px] block text-[12px] leading-[1.85] text-[var(--color-ink-footer-muted)] transition-colors hover:text-[var(--color-black-300)]" to="/categories">Catégories</Link>
+            <Link className="mb-[9px] block text-[12px] leading-[1.85] text-[var(--color-ink-footer-muted)] transition-colors hover:text-[var(--color-black-300)]" to="/stores">Boutiques</Link>
+            <Link className="mb-[9px] block text-[12px] leading-[1.85] text-[var(--color-ink-footer-muted)] transition-colors hover:text-[var(--color-black-300)]" to="/favorites">Mes favoris</Link>
           </div>
           <div>
-            <UI.H3 className="mt-[3px] mb-6 text-[13px] text-white">Mon espace</UI.H3>
-            <Link className="mb-[9px] block text-[12px] leading-[1.85] text-[var(--color-ink-footer-muted)] hover:text-[var(--color-black-300)]" to="/account">Mon compte</Link>
-            <Link className="mb-[9px] block text-[12px] leading-[1.85] text-[var(--color-ink-footer-muted)] hover:text-[var(--color-black-300)]" to="/orders">Mes commandes</Link>
-            <Link className="mb-[9px] block text-[12px] leading-[1.85] text-[var(--color-ink-footer-muted)] hover:text-[var(--color-black-300)]" to="/cart">Mon panier</Link>
-            <Link className="mb-[9px] block text-[12px] leading-[1.85] text-[var(--color-ink-footer-muted)] hover:text-[var(--color-black-300)]" to="/notifications">Notifications</Link>
+            <UI.H3 className="mt-[3px] mb-6 text-[13px] font-bold uppercase tracking-[0.12em] text-white">Mon espace</UI.H3>
+            <Link className="mb-[9px] block text-[12px] leading-[1.85] text-[var(--color-ink-footer-muted)] transition-colors hover:text-[var(--color-black-300)]" to="/account">Mon compte</Link>
+            <Link className="mb-[9px] block text-[12px] leading-[1.85] text-[var(--color-ink-footer-muted)] transition-colors hover:text-[var(--color-black-300)]" to="/orders">Mes commandes</Link>
+            <Link className="mb-[9px] block text-[12px] leading-[1.85] text-[var(--color-ink-footer-muted)] transition-colors hover:text-[var(--color-black-300)]" to="/cart">Mon panier</Link>
+            <Link className="mb-[9px] block text-[12px] leading-[1.85] text-[var(--color-ink-footer-muted)] transition-colors hover:text-[var(--color-black-300)]" to="/notifications">Notifications</Link>
           </div>
           <div>
-            <UI.H3 className="mt-[3px] mb-6 text-[13px] text-white">NovaMarket</UI.H3>
+            <UI.H3 className="mt-[3px] mb-6 text-[13px] font-bold uppercase tracking-[0.12em] text-white">NovaMarket</UI.H3>
             <p className="text-[12px] leading-[1.85] text-[var(--color-ink-footer-muted)]">Des rencontres, des savoir-faire et des objets qui comptent.</p>
-            <span className="flex items-center gap-[7px] text-[11px]">
+            <span className="mt-4 flex items-center gap-[7px] text-[11px] text-[var(--color-ink-footer)]">
               <MapPin size={16} /> Antananarivo, Madagascar
             </span>
           </div>
