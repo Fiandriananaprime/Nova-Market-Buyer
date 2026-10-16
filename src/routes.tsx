@@ -22,6 +22,7 @@ import { PreferencesPage } from './pages/account/PreferencesPage';
 import { SecurityPage } from './pages/account/SecurityPage';
 import { PrivacyPage } from './pages/account/PrivacyPage';
 import { AuthPage } from './pages/auth/AuthPage';
+import { RegisterSeller } from './pages/auth/RegisterSeller';
 import { NotFound } from './pages/system/NotFound';
 
 export const Router = () => (
@@ -53,6 +54,7 @@ export const Router = () => (
     </Route>
     <Route path="/auth/login" element={<AuthPage mode="login" />} />
     <Route path="/auth/register" element={<AuthPage mode="register" />} />
+    <Route path="/auth/register-seller" element={<RegisterSeller />} />
     <Route path="/auth/forgot" element={<AuthPage mode="forgot" />} />
     <Route
       path="/auth/verify-email"

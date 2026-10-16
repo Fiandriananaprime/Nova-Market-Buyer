@@ -12,7 +12,10 @@ export const date = (value: string) =>
 
 export const imageUrl = (
   image: string | { url: string; isDefault?: boolean }[] | undefined,
-) =>
-  typeof image === 'string'
-    ? image
-    : image?.find((item) => item.isDefault)?.url || image?.[0]?.url || '';
+): string | undefined => {
+  const url =
+    typeof image === 'string'
+      ? image
+      : image?.find((item) => item.isDefault)?.url || image?.[0]?.url;
+  return url?.trim() || undefined;
+};

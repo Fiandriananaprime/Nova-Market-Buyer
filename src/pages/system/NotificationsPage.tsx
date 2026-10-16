@@ -1,13 +1,14 @@
 import { Bell, Check, CheckCheck, Package, Sparkles, X } from 'lucide-react';
-import * as UI from '../../lib/ui';
-import { Button, PageTitle, Empty, useShop } from '../../components/shared';
+import { Button, PageTitle, Empty, useShop } from '../../components/ui';
+import { useTranslation } from 'react-i18next';
 export const NotificationsPage = () => {
+  const { t } = useTranslation();
   const { notifications, setNotifications } = useShop();
   return (
     <div className="mx-auto w-[calc(100%-64px)] max-w-[1360px] pt-[49px] pb-[110px] max-[1100px]:w-[calc(100%-48px)] max-[800px]:w-[calc(100%-40px)] max-[800px]:max-w-[720px] max-[800px]:pt-[34px] max-[800px]:pb-[92px] max-[600px]:w-[calc(100%-32px)] max-[600px]:pt-[27px] max-w-[900px]">
       <PageTitle
         eyebrow="RESTEZ INFORMÉ"
-        title="Notifications"
+        title={t('Notifications')}
         description="Tout ce qui compte, au même endroit."
         action={
           <Button
@@ -16,7 +17,7 @@ export const NotificationsPage = () => {
               setNotifications((old) => old.map((n) => ({ ...n, read: true })))
             }
           >
-            <CheckCheck size={18} /> Tout marquer comme lu
+            <CheckCheck size={18} /> {t('Tout marquer comme lu')}
           </Button>
         }
       />
@@ -37,10 +38,10 @@ export const NotificationsPage = () => {
               <div className="min-w-0 flex-1">
                 <strong className="block text-[13px]">{n.title}</strong>
                 <p className="mt-1 text-[12px] text-[var(--color-ink-muted)]">{n.message}</p>
-                <small className="mt-2 block text-[10px] text-[var(--color-ink-faint)]">Récemment</small>
+                <small className="mt-2 block text-[10px] text-[var(--color-ink-faint)]">{t('Récemment')}</small>
               </div>
-              <UI.Button
-                aria-label="Marquer comme lu"
+              <button
+                aria-label={t('Marquer comme lu')}
                 onClick={() =>
                   setNotifications((old) =>
                     old.map((item) =>
@@ -54,9 +55,9 @@ export const NotificationsPage = () => {
                 ) : (
                   <Check size={16} />
                 )}
-              </UI.Button>
-              <UI.Button
-                aria-label="Supprimer"
+              </button>
+              <button
+                aria-label={t('Supprimer')}
                 onClick={() =>
                   setNotifications((old) =>
                     old.filter((item) => item.id !== n.id),
@@ -64,14 +65,14 @@ export const NotificationsPage = () => {
                 }
               >
                 <X size={17} />
-              </UI.Button>
+              </button>
             </div>
           ))}
         </div>
       ) : (
         <Empty
           icon={Bell}
-          title="Tout est à jour"
+          title={t('Tout est à jour')}
           text="Vos prochaines nouvelles apparaîtront ici."
         />
       )}

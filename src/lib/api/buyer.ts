@@ -1,11 +1,12 @@
 import { encodeId, patchJson, request } from './client';
 import type {
   Address,
+  AddPaymentMethodRequest,
   BuyerPreferences,
   BuyerProfile,
+  FavoriteProduct,
   FavoriteToggleResponse,
   PaymentMethod,
-  Product,
   Store,
 } from '../types';
 export const buyerApi = {
@@ -25,22 +26,40 @@ export const buyerApi = {
       method: 'PATCH',
     }),
   paymentMethods: () => request<PaymentMethod[]>('/buyer/payment-methods'),
+  addPaymentMethod: (body: AddPaymentMethodRequest) =>
+    request<PaymentMethod>('/buyer/payment-methods', {
+      method: 'POST',
+      data: body,
+    }),
+  deletePaymentMethod: (id: string) =>
+    request<void>(`/buyer/payment-methods/${encodeId(id)}`, {
+      method: 'DELETE',
+    }),
+  setDefaultPaymentMethod: (id: string) =>
+    request<void>(`/buyer/payment-methods/${encodeId(id)}/default`, {
+      method: 'PATCH',
+    }),
   preferences: () => request<BuyerPreferences>('/buyer/preferences'),
-  favorites: () => request<Product[]>('/favorites/products'),
-  followedStores: () => request<Store[]>('/favorites/stores'),
+  updatePreferences: (body: Partial<BuyerPreferences>) =>
+    request<BuyerPreferences>('/buyer/preferences', {
+      method: 'PATCH',
+      data: body,
+    }),
+  favorites: () => request<FavoriteProduct[]>('/buyer/favorites/products'),
+  followedStores: () => request<Store[]>('/buyer/favorites/stores'),
   favoriteProduct: (id: string) =>
     request<FavoriteToggleResponse>(
-      `/favorites/products/${encodeId(id)}`,
+      `/buyer/favorites/products/${encodeId(id)}`,
       { method: 'POST' },
     ),
   unfavoriteProduct: (id: string) =>
     request<FavoriteToggleResponse>(
-      `/favorites/products/${encodeId(id)}`,
+      `/buyer/favorites/products/${encodeId(id)}`,
       { method: 'DELETE' },
     ),
   followStore: (id: string) =>
-    request(`/stores/${encodeId(id)}/follow`, { method: 'POST' }),
+    request(`/buyer/favorites/stores/${encodeId(id)}`, { method: 'POST' }),
   unfollowStore: (id: string) =>
-    request(`/stores/${encodeId(id)}/follow`, { method: 'DELETE' }),
+    request(`/buyer/favorites/stores/${encodeId(id)}`, { method: 'DELETE' }),
 };
 export default buyerApi;

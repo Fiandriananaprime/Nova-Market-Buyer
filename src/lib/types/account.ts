@@ -57,3 +57,12 @@ export type NotificationPage = {
     totalPages?: number;
   };
 };
+export type PrivacySettings = {
+  profileVisibility: string;
+  dataSharing: boolean;
+};
+export type ConsentSettings = {
+  marketings: boolean;
+  analytics: boolean;
+  personnalization: boolean;
+};
