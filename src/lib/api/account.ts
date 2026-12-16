@@ -13,18 +13,18 @@ export const accountApi = {
   updateProfile: (body: Partial<User>) =>
     request<User>('/account/profile', { method: 'PATCH', data: body }),
   security: () => request<SecuritySettings>('/account/security'),
-  sessions: () => request<Session[]>('/account/sessions'),
+  sessions: async () => {
+    const response = await request<{ sessions: Session[] }>('/account/sessions');
+    return response.sessions;
+  },
   deleteSession: (id: string) =>
     request<void>(`/account/sessions/${encodeId(id)}`, {
       method: 'DELETE',
     }),
-  changePassword: (body: {
-    currentPassword: string;
-    newPassword: string;
-  }) =>
-    request<void>('/account/password', {
+  changePassword: (password: string) =>
+    request<void>('/account/profile', {
       method: 'PATCH',
-      data: body,
+      data: { password },
     }),
   privacy: () => request<PrivacySettings>('/account/privacy'),
   updatePrivacy: (body: PrivacySettings) =>
@@ -35,9 +35,12 @@ export const accountApi = {
   revokeOtherSessions: () =>
     request<void>('/account/sessions', { method: 'DELETE' }),
   requestEmailChange: (email: string) =>
-    request<void>('/account/email', { method: 'PATCH', data: { email } }),
+    request<void>('/account/profile', { method: 'PATCH', data: { email } }),
   confirmEmailChange: (code: string) =>
-    request<void>('/account/email/confirm', { method: 'POST', data: { code } }),
+    request<void>('/account/profile/verify', {
+      method: 'POST',
+      data: { code, channel: 'email' },
+    }),
   sendSudoCode: (channel: 'email' | 'phone') =>
     request<void>(`/auth/sudo/${channel}`, { method: 'POST' }),
   verifySudoCode: (channel: 'email' | 'phone', code: string) =>
@@ -45,21 +48,21 @@ export const accountApi = {
   setupTwoFactor: () =>
     request<{ secret: string; otpauthUrl: string; qrCodeUrl?: string }>('/account/2fa/setup', { method: 'POST' }),
   verifyTwoFactor: (code: string) =>
-    request<{ codes: string[] }>('/account/2fa/verify', { method: 'POST', data: { code } }),
-  disableTwoFactor: (code: string) =>
-    request<void>('/account/2fa/disable', { method: 'POST', data: { code } }),
+    request<void>('/account/2fa/verify', { method: 'POST', data: { code } }),
+  disableTwoFactor: () =>
+    request<void>('/account/2fa', { method: 'DELETE' }),
   regenerateRecoveryCodes: () =>
-    request<{ codes: string[] }>('/account/2fa/recovery-codes', { method: 'POST' }),
+    request<{ recoveryCodes: string[] }>('/account/2fa/recovery-codes', { method: 'POST' }),
   notifications: (page = 1, limit = 20) =>
     request<NotificationPage>(
       `/account/notifications?page=${page}&limit=${limit}`,
     ),
   markNotificationRead: (id: string) =>
-    request(`/account/notifications/${encodeId(id)}/read`, {
+    request(`/account/notifications/${encodeId(id)}`, {
       method: 'PATCH',
     }),
   markAllNotificationsRead: () =>
-    request('/account/notifications/read-all', { method: 'POST' }),
+    request('/account/notifications', { method: 'PATCH' }),
   deleteNotification: (id: string) =>
     request(`/account/notifications/${encodeId(id)}`, {
       method: 'DELETE',
