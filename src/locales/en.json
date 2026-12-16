@@ -422,7 +422,8 @@
       "filters": {
         "all": "All",
         "pending": "Pending",
-        "processing": "In progress",
+        "confirmed": "Confirmed",
+        "out_of_delivery": "Out for delivery",
         "delivered": "Delivered",
         "cancelled": "Cancelled"
       },
@@ -434,11 +435,10 @@
     },
     "status": {
       "pending": "Pending",
-      "processing": "In progress",
+      "out_of_delivery": "Out for delivery",
       "delivered": "Delivered",
       "cancelled": "Cancelled",
-      "confirmed": "Confirmed",
-      "preparing": "Preparing"
+      "confirmed": "Confirmed"
     },
     "detail": {
       "notFoundTitle": "Order not found",
@@ -448,6 +448,7 @@
       "title": "Order {{id}}",
       "placedOn": "Placed on {{date}}",
       "progressTitle": "Your order is on its way",
+      "cancelledTitle": "Order cancelled",
       "trackDelivery": "Track delivery",
       "estimatedDelivery": "Estimated delivery",
       "toBeConfirmed": "To be confirmed",
@@ -459,8 +460,12 @@
       "total": "Total",
       "deliveryPayment": "Delivery and payment",
       "deliveryNote": "Delivery note: {{note}}",
-      "cancelUnavailable": "Cancellation will be available once the API is connected.",
       "cancelOrder": "Cancel order",
+      "cancelConfirm": "Cancel this pending order? This action cannot be undone.",
+      "cancelledMessage": "This order has been cancelled.",
+      "cancelledToast": "Order cancelled.",
+      "cancelError": "The order could not be cancelled. Please try again.",
+      "cancelling": "Cancelling...",
       "destination": "Destination",
       "phases": {
         "placed": "Order placed",

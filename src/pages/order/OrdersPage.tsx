@@ -20,7 +20,8 @@ export const OrdersPage = () => {
         {[
           ['all', t('list.filters.all')],
           ['pending', t('list.filters.pending')],
-          ['processing', t('list.filters.processing')],
+          ['confirmed', t('list.filters.confirmed')],
+          ['out_of_delivery', t('list.filters.out_of_delivery')],
           ['delivered', t('list.filters.delivered')],
           ['cancelled', t('list.filters.cancelled')],
         ].map(([v, label]) => (
@@ -43,15 +44,7 @@ export const OrdersPage = () => {
                   <small className="mt-1 block text-[11px] text-[var(--color-ink-subtle)]">{t('list.orderedOn', { date: date(o.createdAt) })}</small>
                 </span>
                 <span className="rounded-full bg-[var(--color-tropical-teal-100)] px-3 py-1 text-[10px] font-bold">
-                  {o.status === 'processing'
-                    ? t('status.processing')
-                    : o.status === 'pending'
-                      ? t('status.pending')
-                      : o.status === 'delivered'
-                        ? t('status.delivered')
-                        : o.status === 'cancelled'
-                          ? t('status.cancelled')
-                          : t(`status.${o.status}`, { defaultValue: o.status })}
+                  {t(`status.${o.status}`, { defaultValue: o.status })}
                 </span>
               </div>
               <div className="mt-5 flex items-center gap-5 max-[800px]:flex-wrap">

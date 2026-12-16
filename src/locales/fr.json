@@ -422,7 +422,8 @@
       "filters": {
         "all": "Toutes",
         "pending": "En attente",
-        "processing": "En cours",
+        "confirmed": "Confirmée",
+        "out_of_delivery": "En cours de livraison",
         "delivered": "Livrées",
         "cancelled": "Annulées"
       },
@@ -434,11 +435,10 @@
     },
     "status": {
       "pending": "En attente",
-      "processing": "En cours",
+      "out_of_delivery": "En cours de livraison",
       "delivered": "Livrée",
       "cancelled": "Annulée",
-      "confirmed": "Confirmée",
-      "preparing": "En préparation"
+      "confirmed": "Confirmée"
     },
     "detail": {
       "notFoundTitle": "Commande introuvable",
@@ -448,6 +448,7 @@
       "title": "Commande {{id}}",
       "placedOn": "Passée le {{date}}",
       "progressTitle": "Votre commande avance",
+      "cancelledTitle": "Commande annulée",
       "trackDelivery": "Suivre la livraison",
       "estimatedDelivery": "Livraison estimée le",
       "toBeConfirmed": "à confirmer",
@@ -459,8 +460,12 @@
       "total": "Total",
       "deliveryPayment": "Livraison et paiement",
       "deliveryNote": "Note de livraison : {{note}}",
-      "cancelUnavailable": "L’annulation sera disponible lorsque l’API sera connectée.",
       "cancelOrder": "Annuler la commande",
+      "cancelConfirm": "Annuler cette commande en attente ? Cette action est irréversible.",
+      "cancelledMessage": "Cette commande a été annulée.",
+      "cancelledToast": "Commande annulée.",
+      "cancelError": "Impossible d’annuler la commande. Réessayez.",
+      "cancelling": "Annulation...",
       "destination": "Destination",
       "phases": {
         "placed": "Commande passée",
