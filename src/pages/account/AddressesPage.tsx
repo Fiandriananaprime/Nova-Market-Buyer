@@ -51,6 +51,8 @@ export const AddressesPage = () => {
         : await buyerApi.addAddress({
             ...form,
             label: form.label || 'Maison',
+          postalCode: form.postalCode || '',
+          instructions: form.instructions || '',
             isDefault: addresses.length === 0,
           });
       setAddresses((old) =>
@@ -168,6 +170,8 @@ export const AddressesPage = () => {
                 ['district', 'Quartier'],
                 ['city', 'Ville'],
                 ['region', 'Région'],
+                ['postalCode', 'Code postal'],
+                ['instructions', 'Instructions de livraison'],
               ].map(([key, label]) => (
                 <Field
                   key={key}
@@ -176,7 +180,7 @@ export const AddressesPage = () => {
                   onChange={(e) =>
                     setForm((old) => ({ ...old, [key]: e.target.value }))
                   }
-                  required
+                  required={key !== 'instructions'}
                 />
               ))}
             </div>

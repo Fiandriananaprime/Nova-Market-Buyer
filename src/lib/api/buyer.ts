@@ -22,8 +22,9 @@ export const buyerApi = {
   deleteAddress: (id: string) =>
     request(`/buyer/addresses/${encodeId(id)}`, { method: 'DELETE' }),
   setDefaultAddress: (id: string) =>
-    request(`/buyer/addresses/${encodeId(id)}/default`, {
+    request(`/buyer/addresses/${encodeId(id)}`, {
       method: 'PATCH',
+      data: { isDefault: true },
     }),
   paymentMethods: () => request<PaymentMethod[]>('/buyer/payment-methods'),
   addPaymentMethod: (body: AddPaymentMethodRequest) =>
@@ -36,8 +37,9 @@ export const buyerApi = {
       method: 'DELETE',
     }),
   setDefaultPaymentMethod: (id: string) =>
-    request<void>(`/buyer/payment-methods/${encodeId(id)}/default`, {
+    request<void>(`/buyer/payment-methods/${encodeId(id)}`, {
       method: 'PATCH',
+      data: { isDefault: true },
     }),
   preferences: () => request<BuyerPreferences>('/buyer/preferences'),
   updatePreferences: (body: Partial<BuyerPreferences>) =>
