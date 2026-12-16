@@ -34,11 +34,15 @@ export const PaymentsPage = () => {
 
   const saveWallet = async (event: FormEvent) => {
     event.preventDefault();
+    if (kind === 'card') {
+      notify(t('payments.saveError'));
+      return;
+    }
     if (!phone.trim()) return;
     setSaving(true);
     try {
       const walletProvider = kind === 'mvola' ? 'yas' : 'orange';
-      const request: AddPaymentMethodRequest = { type: kind as WalletProvider, provider: walletProvider, phone: phone.trim(), label: kind === 'mvola' ? 'Yas / MVola' : 'Orange Money', isDefault: methods.length === 0 };
+      const request: AddPaymentMethodRequest = { type: kind, provider: walletProvider, phone: phone.trim(), label: kind === 'mvola' ? 'Yas / MVola' : 'Orange Money', isDefault: methods.length === 0 };
       const created = await buyerApi.addPaymentMethod(request);
       setMethods((current) => [...current, created]); setAdding(false); setPhone(''); notify(t('payments.saved'));
     } catch (error) { notify(error instanceof Error ? error.message : t('payments.saveError')); }
