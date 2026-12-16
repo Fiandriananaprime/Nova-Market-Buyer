@@ -422,7 +422,8 @@
       "filters": {
         "all": "Rehetra",
         "pending": "Miandry",
-        "processing": "Eo am-panomanana",
+        "confirmed": "Voamarina",
+        "out_of_delivery": "Eo am-pitaterana",
         "delivered": "Tonga",
         "cancelled": "Nofoanana"
       },
@@ -434,11 +435,10 @@
     },
     "status": {
       "pending": "Miandry",
-      "processing": "Eo am-panomanana",
+      "out_of_delivery": "Eo am-pitaterana",
       "delivered": "Tonga",
       "cancelled": "Nofoanana",
-      "confirmed": "Voamarina",
-      "preparing": "Eo am-panomanana"
+      "confirmed": "Voamarina"
     },
     "detail": {
       "notFoundTitle": "Tsy hita ny kaomandy",
@@ -448,6 +448,7 @@
       "title": "Kaomandy {{id}}",
       "placedOn": "Napetraka tamin’ny {{date}}",
       "progressTitle": "Mandroso ny kaomandinao",
+      "cancelledTitle": "Nofoanana ny kaomandy",
       "trackDelivery": "Araho ny fanaterana",
       "estimatedDelivery": "Tombanana ho tonga amin’ny",
       "toBeConfirmed": "Mbola hohamafisina",
@@ -459,8 +460,12 @@
       "total": "Fitambarany",
       "deliveryPayment": "Fanaterana sy fandoavana",
       "deliveryNote": "Fanamarihana fanaterana: {{note}}",
-      "cancelUnavailable": "Ho azo foanana rehefa mifandray ny API.",
       "cancelOrder": "Foano ny kaomandy",
+      "cancelConfirm": "Foanana ity kaomandy mbola miandry ity? Tsy azo averina ity hetsika ity.",
+      "cancelledMessage": "Nofoanana ity kaomandy ity.",
+      "cancelledToast": "Nofoanana ny kaomandy.",
+      "cancelError": "Tsy afaka nofoanana ny kaomandy. Andramo indray.",
+      "cancelling": "Eo am-panafoanana...",
       "destination": "Toerana haleha",
       "phases": {
         "placed": "Napetraka ny kaomandy",

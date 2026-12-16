@@ -3,10 +3,7 @@ import axios, {
   type AxiosRequestConfig,
 } from 'axios';
 
-const configuredApiUrl = import.meta.env.VITE_API_URL.replace(/\/+$/, '');
-export const API_URL = /\/v2$/i.test(configuredApiUrl)
-  ? configuredApiUrl
-  : `${configuredApiUrl}/v2`;
+export const API_URL = import.meta.env.VITE_API_URL.replace(/\/+$/, '');
 
 export type ApiErrorPayload = {
   error?: { code?: string; message?: string; details?: unknown[] };

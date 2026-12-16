@@ -33,6 +33,7 @@ type ShopState = {
   orders: Order[];
   addresses: Address[];
   notifications: Notification[];
+  setOrders: React.Dispatch<React.SetStateAction<Order[]>>;
   toast: string;
   add: (id: string, qty?: number) => Promise<void>;
   update: (id: string, qty: number) => Promise<void>;
@@ -164,6 +165,7 @@ export const ShopProvider = ({ children }: { children: ReactNode }) => {
         orders,
         addresses,
         notifications,
+        setOrders,
         toast,
         add,
         update,

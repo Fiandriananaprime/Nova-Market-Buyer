@@ -9,8 +9,8 @@ export const checkoutApi = {
   orders: () => request<{ data: Order[] }>('/orders'),
   order: (id: string) => request<Order>(`/orders/${encodeURIComponent(id)}`),
   cancelOrder: (id: string) =>
-    request<Order>(`/orders/${encodeURIComponent(id)}/cancel`, {
-      method: 'POST',
+    request<Order>(`/orders/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
     }),
 };
 export default checkoutApi;

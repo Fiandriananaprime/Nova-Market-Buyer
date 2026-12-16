@@ -35,23 +35,25 @@ export const AdvancedSettingsPage = () => {
     const form = event.currentTarget;
     const values = new FormData(form);
     void run(async () => {
-      await accountApi.changePassword({
-        currentPassword: String(values.get('currentPassword')),
-        newPassword: String(values.get('newPassword')),
-      });
+      await accountApi.changePassword(String(values.get('newPassword')));
       form.reset();
     }, () => notify(t('account:advanced.passwordChanged')));
   };
   const start2fa = () => { setWorking(true); accountApi.setupTwoFactor().then(setSetup).catch((e: unknown) => notify(e instanceof Error ? e.message : t('account:advanced.actionError'))).finally(() => setWorking(false)); };
   const enable2fa = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault(); const code = String(new FormData(event.currentTarget).get('code'));
-    void run(async () => { const result = await accountApi.verifyTwoFactor(code); setRecoveryCodes(result.codes || []); setSecurity((s) => s ? {...s, twoFactorEnabled: true} : s); setSetup(null); }, () => notify(t('account:advanced.twoFactorEnabled')));
+    void run(async () => {
+      await accountApi.verifyTwoFactor(code);
+      setSecurity((s) => s ? {...s, twoFactorEnabled: true} : s);
+      setSetup(null);
+      const result = await accountApi.regenerateRecoveryCodes();
+      setRecoveryCodes(result.recoveryCodes);
+    }, () => notify(t('account:advanced.twoFactorEnabled')));
   };
-  const disable2fa = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault(); const code = String(new FormData(event.currentTarget).get('code'));
-    void run(() => accountApi.disableTwoFactor(code), () => {setSecurity((s) => s ? {...s, twoFactorEnabled: false} : s); notify(t('account:advanced.twoFactorDisabled'));});
+  const disable2fa = () => {
+    void run(() => accountApi.disableTwoFactor(), () => {setSecurity((s) => s ? {...s, twoFactorEnabled: false} : s); notify(t('account:advanced.twoFactorDisabled'));});
   };
-  const regenerate = () => { setWorking(true); accountApi.regenerateRecoveryCodes().then((result) => setRecoveryCodes(result.codes || [])).catch((e: unknown) => notify(e instanceof Error ? e.message : t('account:advanced.actionError'))).finally(() => setWorking(false)); };
+  const regenerate = () => { setWorking(true); accountApi.regenerateRecoveryCodes().then((result) => setRecoveryCodes(result.recoveryCodes)).catch((e: unknown) => notify(e instanceof Error ? e.message : t('account:advanced.actionError'))).finally(() => setWorking(false)); };
 
   return <div className="space-y-5">
     <header className="rounded-2xl border border-[var(--color-parchment-200)] bg-white p-7 shadow-[0_12px_32px_var(--color-shadow-soft)] max-[600px]:p-5"><p className="mb-1 text-[10px] font-bold uppercase tracking-[.18em] text-[var(--color-smart-blue-700)]">{t('account:advanced.eyebrow')}</p><h2 className="m-0">{t('account:advanced.title')}</h2><p className="mb-0 mt-2 text-sm text-[var(--color-ink-muted)]">{t('account:advanced.description')}</p></header>
@@ -64,14 +66,13 @@ export const AdvancedSettingsPage = () => {
     <section className="rounded-2xl border border-[var(--color-parchment-200)] bg-white p-7 max-[600px]:p-5" aria-labelledby="two-factor-title">
       <div className="mb-5 flex items-start gap-3"><ShieldCheck className="mt-1 text-[var(--color-smart-blue-700)]"/><div><h3 id="two-factor-title" className="m-0">{t('account:advanced.twoFactorTitle')}</h3><p className="mb-0 mt-1 text-sm text-[var(--color-ink-muted)]">{t('account:advanced.twoFactorDescription')}</p></div></div>
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[var(--color-parchment-50)] p-4"><span className="flex items-center gap-2 text-sm font-semibold"><KeyRound size={17}/>{t('account:advanced.status')}</span><span className={`rounded-full px-3 py-1 text-xs font-bold ${security?.twoFactorEnabled ? 'bg-[var(--color-tropical-teal-100)] text-[var(--color-smart-blue-950)]' : 'bg-[var(--color-parchment-200)] text-[var(--color-ink-muted)]'}`}>{security?.twoFactorEnabled ? t('account:advanced.enabled') : t('account:advanced.disabled')}</span></div>
-      {security?.twoFactorEnabled ? <form className="space-y-4" onSubmit={disable2fa}><Field label={t('account:advanced.currentCode')} name="code" autoComplete="one-time-code" required/><div className="flex flex-wrap gap-3"><Button disabled={working}>{t('account:advanced.disable')}</Button><Button type="button" variant="outline" onClick={regenerate} disabled={working}>{t('account:advanced.regenerateCodes')}</Button></div></form> : setup ? <form className="space-y-4" onSubmit={enable2fa}>{setup.qrCodeUrl && <img src={setup.qrCodeUrl} alt={t('account:advanced.qrAlt')} className="size-44 rounded-lg border p-2"/>}<p className="text-sm">{t('account:advanced.scanQr')}</p><code className="block break-all rounded-lg bg-[var(--color-parchment-50)] p-3 text-sm">{setup.secret}</code><Field label={t('account:advanced.authenticatorCode')} name="code" autoComplete="one-time-code" inputMode="numeric" required/><Button disabled={working}>{t('account:advanced.enable')}</Button></form> : <Button type="button" onClick={start2fa} disabled={working}>{t('account:advanced.setup')}</Button>}
+      {security?.twoFactorEnabled ? <div className="flex flex-wrap gap-3"><Button type="button" onClick={disable2fa} disabled={working}>{t('account:advanced.disable')}</Button><Button type="button" variant="outline" onClick={regenerate} disabled={working}>{t('account:advanced.regenerateCodes')}</Button></div> : setup ? <form className="space-y-4" onSubmit={enable2fa}>{setup.qrCodeUrl && <img src={setup.qrCodeUrl} alt={t('account:advanced.qrAlt')} className="size-44 rounded-lg border p-2"/>}<p className="text-sm">{t('account:advanced.scanQr')}</p><code className="block break-all rounded-lg bg-[var(--color-parchment-50)] p-3 text-sm">{setup.secret}</code><Field label={t('account:advanced.authenticatorCode')} name="code" autoComplete="one-time-code" inputMode="numeric" required/><Button disabled={working}>{t('account:advanced.enable')}</Button></form> : <Button type="button" onClick={start2fa} disabled={working}>{t('account:advanced.setup')}</Button>}
       {recoveryCodes.length > 0 && <div className="mt-5 rounded-xl border border-[var(--color-parchment-200)] p-4"><h4 className="mt-0">{t('account:advanced.recoveryCodes')}</h4><p className="text-sm">{t('account:advanced.recoveryHint')}</p><ul className="grid grid-cols-2 gap-2 font-mono text-sm">{recoveryCodes.map((code) => <li key={code}>{code}</li>)}</ul></div>}
     </section>
 
     <section className="rounded-2xl border border-[var(--color-parchment-200)] bg-white p-7 max-[600px]:p-5" aria-labelledby="password-title">
       <h3 id="password-title" className="mt-0">{t('account:advanced.passwordTitle')}</h3>
       <form className="space-y-4" onSubmit={changePassword}>
-        <Field label={t('account:advanced.currentPassword')} name="currentPassword" type="password" autoComplete="current-password" required />
         <Field label={t('account:advanced.newPasswordLabel')} name="newPassword" type="password" autoComplete="new-password" minLength={8} required />
         <Button disabled={working}>{t('account:advanced.changePassword')}</Button>
       </form>
