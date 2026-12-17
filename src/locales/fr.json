@@ -397,6 +397,7 @@
       "chooseAddressError": "Choisissez une adresse de livraison ou ajoutez-en une dans votre compte.",
       "paymentPhoneError": "Renseignez le numéro associé à votre paiement mobile.",
       "addressRequiredError": "Une adresse est nécessaire pour cette livraison.",
+      "checkoutError": "La commande n’a pas pu être enregistrée. Veuillez réessayer.",
       "defaultAddress": "Par défaut",
       "mobilePayment": "Paiement mobile",
       "bankCard": "Carte bancaire",
@@ -756,6 +757,15 @@
     "Vous souhaitez vendre ?": "Vous souhaitez vendre ?",
     "Découvrir le parcours vendeur": "Découvrir le parcours vendeur",
     "Connexion réussie": "Connexion réussie",
+    "Continuer avec Google": "Continuer avec Google",
+    "Continuer avec Facebook": "Continuer avec Facebook",
+    "ou": "ou",
+    "La connexion externe a été annulée.": "La connexion externe a été annulée.",
+    "Un compte existe déjà avec cet e-mail. Connectez-vous avec votre méthode habituelle.": "Un compte existe déjà avec cet e-mail. Connectez-vous avec votre méthode habituelle.",
+    "Ce compte est désactivé.": "Ce compte est désactivé.",
+    "Le fournisseur n’a pas partagé votre adresse e-mail.": "Le fournisseur n’a pas partagé votre adresse e-mail.",
+    "La connexion externe n’est pas disponible pour le moment.": "La connexion externe n’est pas disponible pour le moment.",
+    "La connexion externe a échoué. Réessayez.": "La connexion externe a échoué. Réessayez.",
     "Profil indisponible": "Profil indisponible",
     "Chargement de votre compte...": "Chargement de votre compte..."
   }
