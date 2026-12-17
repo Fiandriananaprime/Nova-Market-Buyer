@@ -1,15 +1,17 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { PageTitle, useShop } from '../../components/shared';
+import { PageTitle, useShop } from '../../components/ui';
 import { imageUrl } from '../../lib/format';
+import { useTranslation } from 'react-i18next';
 export const CategoriesPage = () => {
+  const { t } = useTranslation();
   const { categories } = useShop();
   return (
     <div className="mx-auto w-[calc(100%-64px)] max-w-[1360px] pt-[49px] pb-[110px] max-[1100px]:w-[calc(100%-48px)] max-[800px]:w-[calc(100%-40px)] max-[800px]:max-w-[720px] max-[800px]:pt-[34px] max-[800px]:pb-[92px] max-[600px]:w-[calc(100%-32px)] max-[600px]:pt-[27px]">
       <PageTitle
         eyebrow="DÉCOUVRIR"
-        title="Toutes les catégories"
-        description="Une envie précise ou simplement envie de flâner ? Trouvez votre prochaine découverte."
+        title={t('Toutes les catégories')}
+        description={t('catalog:categories.description')}
       />
       <div className="grid grid-cols-3 gap-3.5 max-[800px]:grid-cols-2">
         {categories.map((c) => (

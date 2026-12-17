@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Search, SlidersHorizontal, Star, X } from 'lucide-react';
-import * as UI from '../../lib/ui';
 import {
   Button,
   Field,
@@ -9,8 +8,11 @@ import {
   Empty,
   ProductGrid,
   useShop,
-} from '../../components/shared';
+} from '../../components/ui';
+import { useTranslation } from 'react-i18next';
+
 export const ExplorePage = () => {
+  const { t } = useTranslation();
   const { categories, products } = useShop();
   const [params, setParams] = useSearchParams();
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -59,39 +61,39 @@ export const ExplorePage = () => {
   const filters = (
     <>
       <div className="flex items-center justify-between py-5">
-        <UI.H3>Filtres</UI.H3>
-        <UI.Button
+        <h3>{t('Filtres')}</h3>
+        <button
           onClick={() =>
             setParams(new URLSearchParams(search ? { search } : {}))
           }
         >
           Réinitialiser
-        </UI.Button>
+        </button>
       </div>
       <div className="border-t border-[var(--color-parchment-100)] py-[23px]">
-        <UI.H4>Catégorie</UI.H4>
-        <UI.Button
+        <h4>{t('Catégorie')}</h4>
+        <button
           className={`flex w-full items-center justify-between gap-1 border-0 bg-transparent py-[7px] text-left text-[12px] text-[var(--color-ink-muted)] hover:font-bold hover:text-[var(--color-smart-blue-950)] ${!category ? 'font-bold text-[var(--color-smart-blue-950)]' : ''}`}
           onClick={() => change('category', '')}
         >
-          Tout voir <span>{products.length}</span>
-        </UI.Button>
+          {t('Tout voir')} <span>{products.length}</span>
+        </button>
         {categories.map((c) => (
-          <UI.Button
+          <button
             key={c.id}
             className={`flex w-full items-center justify-between gap-1 border-0 bg-transparent py-[7px] text-left text-[12px] text-[var(--color-ink-muted)] hover:font-bold hover:text-[var(--color-smart-blue-950)] ${category === c.id ? 'font-bold text-[var(--color-smart-blue-950)]' : ''}`}
             onClick={() => change('category', c.id)}
           >
             {c.name}
             <span>{products.filter((p) => p.categoryId === c.id).length}</span>
-          </UI.Button>
+          </button>
         ))}
       </div>
       <div className="border-t border-[var(--color-parchment-100)] py-[23px]">
-        <UI.H4>Prix (Ar)</UI.H4>
+        <h4>Prix (Ar)</h4>
         <div className="flex gap-2">
           <Field
-            label="Min"
+          label={t('Min')}
             type="number"
             min="0"
             placeholder="0"
@@ -99,7 +101,7 @@ export const ExplorePage = () => {
             onChange={(e) => change('minPrice', e.target.value)}
           />
           <Field
-            label="Max"
+          label={t('Max')}
             type="number"
             min="0"
             placeholder="∞"
@@ -109,9 +111,9 @@ export const ExplorePage = () => {
         </div>
       </div>
       <div className="border-t border-[var(--color-parchment-100)] py-[23px]">
-        <UI.H4>Avis clients</UI.H4>
+        <h4>{t('Avis clients')}</h4>
         {[0, 4, 4.5].map((n) => (
-          <UI.Button
+          <button
             key={n}
             className={`flex w-full items-center justify-between gap-1 border-0 bg-transparent py-[7px] text-left text-[12px] text-[var(--color-ink-muted)] hover:font-bold hover:text-[var(--color-smart-blue-950)] ${minRating === (n ? String(n) : '') ? 'font-bold text-[var(--color-smart-blue-950)]' : ''}`}
             onClick={() => change('minRating', n ? String(n) : '')}
@@ -121,9 +123,9 @@ export const ExplorePage = () => {
                 <Star size={14} fill="currentColor" /> {n} et plus
               </>
             ) : (
-              'Tous les avis'
+              t('Tous les avis')
             )}
-          </UI.Button>
+          </button>
         ))}
       </div>
     </>
@@ -143,13 +145,13 @@ export const ExplorePage = () => {
         }}
       >
         <Search size={19} />
-        <UI.Input
+        <input
           value={draftSearch}
           onChange={(e) => setDraftSearch(e.target.value)}
-          placeholder="Que recherchez-vous ?"
-          aria-label="Recherche"
+          placeholder={t('Que recherchez-vous ?')}
+          aria-label={t('Recherche')}
         />
-        <Button type="submit">Rechercher</Button>
+        <Button type="submit">{t('Rechercher')}</Button>
       </form>
       <div className="grid grid-cols-[235px_minmax(0,1fr)] gap-[45px] max-[800px]:block">
         <aside className="border-t border-[var(--color-parchment-200)] max-[800px]:hidden">{filters}</aside>
@@ -166,21 +168,21 @@ export const ExplorePage = () => {
                 className="hidden max-[800px]:inline-flex"
                 onClick={() => setFiltersOpen(true)}
               >
-                <SlidersHorizontal size={17} /> Filtres
+                <SlidersHorizontal size={17} /> {t('Filtres')}
               </Button>
               <label className="flex items-center gap-2 whitespace-nowrap">
                 Trier par{' '}
-                <UI.Select
+                <select
                   value={sort}
                   onChange={(e) => change('sort', e.target.value)}
                 >
-                  <option value="relevance">Pertinence</option>
-                  <option value="price_asc">Prix croissant</option>
-                  <option value="price_desc">Prix décroissant</option>
-                  <option value="rating">Mieux notés</option>
-                  <option value="newest">Nouveautés</option>
-                  <option value="popularity">Popularité</option>
-                </UI.Select>
+                  <option value="relevance">{t('Pertinence')}</option>
+                  <option value="price_asc">{t('Prix croissant')}</option>
+                  <option value="price_desc">{t('Prix décroissant')}</option>
+                  <option value="rating">{t('Mieux notés')}</option>
+                  <option value="newest">{t('Nouveautés')}</option>
+                  <option value="popularity">{t('Popularité')}</option>
+                </select>
               </label>
             </div>
           </div>
@@ -203,16 +205,16 @@ export const ExplorePage = () => {
             className="relative max-h-[85vh] w-full overflow-y-auto bg-[var(--color-surface)] p-5"
             role="dialog"
             aria-modal="true"
-            aria-label="Filtres"
+            aria-label={t('Filtres')}
             onClick={(e) => e.stopPropagation()}
           >
-            <UI.Button
+            <button
               className="absolute top-4 right-4"
-              aria-label="Fermer"
+              aria-label={t('Fermer')}
               onClick={() => setFiltersOpen(false)}
             >
               <X />
-            </UI.Button>
+            </button>
             {filters}
             <Button className="w-full" onClick={() => setFiltersOpen(false)}>
               Voir {shown.length} résultats
