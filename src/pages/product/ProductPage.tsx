@@ -15,7 +15,6 @@ import {
 import { catalogApi } from '../../lib/api/catalog';
 import { imageUrl, money } from '../../lib/format';
 import type { Product } from '../../lib/types';
-import * as UI from '../../lib/ui';
 import {
   Button,
   SectionTitle,
@@ -27,8 +26,10 @@ import {
   ProductCard,
   CursorList,
   Reviews,
-} from '../../components/shared';
+} from '../../components/ui';
+import { useTranslation } from 'react-i18next';
 export const ProductPage = () => {
+  const { t } = useTranslation();
   const { id } = useParams();
   const { categories, stores } = useShop();
   const [product, setProduct] = useState<Product>();
@@ -58,9 +59,9 @@ export const ProductPage = () => {
   return (
     <div className="mx-auto w-[calc(100%-64px)] max-w-[1360px] pt-[49px] pb-[110px] max-[1100px]:w-[calc(100%-48px)] max-[800px]:w-[calc(100%-40px)] max-[800px]:max-w-[720px] max-[800px]:pt-[34px] max-[800px]:pb-[92px] max-[600px]:w-[calc(100%-32px)] max-[600px]:pt-[27px]">
       <div className="mb-[33px] flex flex-wrap items-center gap-2 text-[11px] text-[var(--color-ink-faint)] [&_span]:text-[var(--color-smart-blue-950)]">
-        <Link to="/">Accueil</Link>
+        <Link to="/">{t('Accueil')}</Link>
         <ChevronRight size={14} />
-        <Link to="/explore">Explorer</Link>
+        <Link to="/explore">{t('Explorer')}</Link>
         <ChevronRight size={14} />
         <span>{product.name}</span>
       </div>
@@ -71,24 +72,24 @@ export const ProductPage = () => {
             <span className="product-tag">{product.tags[0]}</span>
           </div>
           <div className="mt-3 flex gap-3">
-            <UI.Button
+            <button
               className={`h-[76px] w-[76px] overflow-hidden border-2 ${image === 0 ? 'border-[var(--color-smart-blue-950)]' : 'border-transparent'}`}
               onClick={() => setImage(0)}
-              aria-label="Image principale"
+              aria-label={t('Image principale')}
             >
               <img src={imageUrl(product.images)} alt="" />
-            </UI.Button>
-            <UI.Button
+            </button>
+            <button
               className={`h-[76px] w-[76px] overflow-hidden border-2 ${image === 1 ? 'border-[var(--color-smart-blue-950)]' : 'border-transparent'}`}
               onClick={() => setImage(1)}
-              aria-label="Voir le détail"
+              aria-label={t('Voir le détail')}
             >
               <img
                 src={imageUrl(product.images)}
                 alt=""
                 className="h-full w-full object-cover"
               />
-            </UI.Button>
+            </button>
           </div>
         </div>
         <div className="pt-2.5 max-[800px]:pt-10">
@@ -96,7 +97,7 @@ export const ProductPage = () => {
             {product.brand} ·{' '}
             {categories.find((c) => c.id === product.categoryId)?.name}
           </span>
-          <UI.H1>{product.name}</UI.H1>
+          <h1>{product.name}</h1>
           <div className="my-3 flex items-center gap-2 text-[12px] text-[var(--color-ink-cool)]">
             <Stars rating={product.rating} count={product.reviewsCount} />
             <span>·</span>
@@ -114,11 +115,11 @@ export const ProductPage = () => {
             <div className="mt-6" key={v.name}>
               <strong>
                 {v.name} :{' '}
-                <span>{chosen[v.name] || 'Choisissez une option'}</span>
+                <span>{chosen[v.name] || t('Choisissez une option')}</span>
               </strong>
               <div className="mt-2 flex flex-wrap gap-2">
                 {v.values.map((value) => (
-                  <UI.Button
+                  <button
                     className={`border px-3 py-2 text-[11px] ${chosen[v.name] === value ? 'border-[var(--color-smart-blue-950)] bg-[var(--color-smart-blue-950)] text-white' : 'border-[var(--color-parchment-200)] bg-white'}`}
                     key={value}
                     onClick={() =>
@@ -126,7 +127,7 @@ export const ProductPage = () => {
                     }
                   >
                     {value}
-                  </UI.Button>
+                  </button>
                 ))}
               </div>
             </div>
@@ -134,38 +135,38 @@ export const ProductPage = () => {
           <div className="mt-7 border-y border-[var(--color-parchment-200)] py-5">
             <div className="flex items-center gap-3">
               <div className="flex items-center border border-[var(--color-parchment-200)]">
-                <UI.Button
-                  aria-label="Diminuer"
+                <button
+                  aria-label={t('Diminuer')}
                   onClick={() => setQty(Math.max(1, qty - 1))}
                 >
                   <Minus size={16} />
-                </UI.Button>
+                </button>
                 <span>{qty}</span>
-                <UI.Button
-                  aria-label="Augmenter"
+                <button
+                  aria-label={t('Augmenter')}
                   onClick={() => setQty(Math.min(product.stock, qty + 1))}
                 >
                   <Plus size={16} />
-                </UI.Button>
+                </button>
               </div>
               <Button
                 className="grow"
                 disabled={!product.stock}
                 onClick={() => add(product.id, qty)}
               >
-                <ShoppingBag size={18} /> Ajouter au panier
+                <ShoppingBag size={18} /> {t('Ajouter au panier')}
               </Button>
               <FavoriteButton id={product.id} />
             </div>
             <span className="mt-4 flex items-center gap-2 text-[11px] text-[var(--color-ink-subtle)]">
-              <Truck size={17} /> Livraison partout à Madagascar · Paiement
+              <Truck size={17} /> {t('Livraison partout à Madagascar · Paiement')}
               sécurisé
             </span>
           </div>
           <Link className="mt-6 flex items-center gap-3 border-t border-[var(--color-parchment-200)] pt-5" to={`/stores/${store.id}`}>
-            <img src={store.logoUrl} alt="" />
+            <img src={store.logoUrl || undefined} alt="" />
             <span>
-              <small>VENDU PAR</small>
+              <small>{t('VENDU PAR')}</small>
               <strong>
                 {store.name} <ShieldCheck size={15} />
               </strong>
@@ -180,9 +181,9 @@ export const ProductPage = () => {
       </div>
       <div className="mt-20 grid grid-cols-[minmax(0,1fr)_280px] gap-20 border-t border-[var(--color-parchment-200)] pt-10 max-[800px]:block">
         <div>
-          <UI.H2>L'histoire de cette pièce</UI.H2>
+          <h2>{t("L'histoire de cette pièce")}</h2>
           <p>{product.description}</p>
-          <UI.H2>Détails & caractéristiques</UI.H2>
+          <h2>{t('Détails & caractéristiques')}</h2>
           <dl>
             {Object.entries(product.specs).map(([key, value]) => (
               <div key={key}>
@@ -194,7 +195,7 @@ export const ProductPage = () => {
         </div>
         <div className="h-fit bg-[var(--color-tropical-teal-100)] p-7 max-[800px]:mt-8">
           <Sparkles size={25} />
-          <UI.H3>Choisi avec intention.</UI.H3>
+          <h3>{t('Choisi avec intention.')}</h3>
           <p>
             Chaque article de notre sélection raconte une histoire. Merci de
             soutenir des boutiques passionnées.
@@ -205,7 +206,7 @@ export const ProductPage = () => {
       <section className="mt-20">
         <SectionTitle
           eyebrow="À DÉCOUVRIR AUSSI"
-          title="Vous aimerez peut-être"
+          title={t('Vous aimerez peut-être')}
           to="/explore"
         />
         <div className="grid grid-cols-4 gap-[22px] max-[800px]:grid-cols-2">
@@ -220,7 +221,7 @@ export const ProductPage = () => {
       <div className="fixed right-0 bottom-0 left-0 z-40 hidden items-center justify-between gap-4 border-t border-[var(--color-parchment-200)] bg-[var(--color-surface)] p-4 max-[800px]:flex">
         <strong>{money(product.price)}</strong>
         <Button disabled={!product.stock} onClick={() => add(product.id, qty)}>
-          <ShoppingBag size={18} /> Ajouter au panier
+          <ShoppingBag size={18} /> {t('Ajouter au panier')}
         </Button>
       </div>
     </div>

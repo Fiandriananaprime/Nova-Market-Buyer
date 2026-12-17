@@ -34,9 +34,9 @@ export const catalogApi = {
       `/stores/${encodeId(id)}/reviews${queryString(query)}`,
     ),
   followStore: (id: string) =>
-    request(`/stores/${encodeId(id)}/follow`, { method: 'POST' }),
+    request(`/buyer/favorites/stores/${encodeId(id)}`, { method: 'POST' }),
   unfollowStore: (id: string) =>
-    request(`/stores/${encodeId(id)}/follow`, { method: 'DELETE' }),
+    request(`/buyer/favorites/stores/${encodeId(id)}`, { method: 'DELETE' }),
 };
 export { unwrap };
 export default catalogApi;

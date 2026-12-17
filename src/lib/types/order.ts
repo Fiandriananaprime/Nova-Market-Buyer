@@ -2,8 +2,7 @@ import type { Address } from './buyer';
 export type OrderStatus =
   | 'pending'
   | 'confirmed'
-  | 'processing'
-  | 'preparing'
+  | 'out_of_delivery'
   | 'delivered'
   | 'cancelled';
 export type Order = {
