@@ -397,6 +397,7 @@
       "chooseAddressError": "Choose a delivery address or add one to your account.",
       "paymentPhoneError": "Enter the phone number linked to your mobile payment.",
       "addressRequiredError": "A delivery address is required for this option.",
+      "checkoutError": "Your order could not be placed. Please try again.",
       "defaultAddress": "Default",
       "mobilePayment": "Mobile payment",
       "bankCard": "Bank card",
@@ -756,6 +757,15 @@
     "Vous souhaitez vendre ?": "Would you like to sell?",
     "Découvrir le parcours vendeur": "Explore the seller journey",
     "Connexion réussie": "Signed in successfully",
+    "Continuer avec Google": "Continue with Google",
+    "Continuer avec Facebook": "Continue with Facebook",
+    "ou": "or",
+    "La connexion externe a été annulée.": "External sign-in was cancelled.",
+    "Un compte existe déjà avec cet e-mail. Connectez-vous avec votre méthode habituelle.": "An account already exists for this email. Sign in with your usual method.",
+    "Ce compte est désactivé.": "This account is disabled.",
+    "Le fournisseur n’a pas partagé votre adresse e-mail.": "The provider did not share your email address.",
+    "La connexion externe n’est pas disponible pour le moment.": "External sign-in is not available right now.",
+    "La connexion externe a échoué. Réessayez.": "External sign-in failed. Please try again.",
     "Profil indisponible": "Profile unavailable",
     "Chargement de votre compte...": "Loading your account..."
   }

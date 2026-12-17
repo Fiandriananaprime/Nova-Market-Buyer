@@ -397,6 +397,7 @@
       "chooseAddressError": "Misafidiana adiresy fanaterana na ampio ao amin’ny kaontinao.",
       "paymentPhoneError": "Ampidiro ny laharana ampiasaina amin’ny fandoavana amin’ny finday.",
       "addressRequiredError": "Ilaina ny adiresy amin’ity fanaterana ity.",
+      "checkoutError": "Tsy voatahiry ny kaomandy. Andramo indray azafady.",
       "defaultAddress": "Fanao",
       "mobilePayment": "Fandoavana amin’ny finday",
       "bankCard": "Karatra banky",
@@ -739,6 +740,15 @@
     "Vous souhaitez vendre ?": "Te hivarotra ve ianao?",
     "Découvrir le parcours vendeur": "Jereo ny fomba fivarotana",
     "Connexion réussie": "Tafiditra soa aman-tsara",
+    "Continuer avec Google": "Tohizo amin'ny Google",
+    "Continuer avec Facebook": "Tohizo amin'ny Facebook",
+    "ou": "na",
+    "La connexion externe a été annulée.": "Nofoanana ny fidirana ivelany.",
+    "Un compte existe déjà avec cet e-mail. Connectez-vous avec votre méthode habituelle.": "Efa misy kaonty amin'ity mailaka ity. Midira amin'ny fomba mahazatra.",
+    "Ce compte est désactivé.": "Tsy mandeha ity kaonty ity.",
+    "Le fournisseur n’a pas partagé votre adresse e-mail.": "Tsy nozarain'ny mpamatsy ny mailakao.",
+    "La connexion externe n’est pas disponible pour le moment.": "Tsy misy amin'izao fotoana izao ny fidirana ivelany.",
+    "La connexion externe a échoué. Réessayez.": "Tsy nahomby ny fidirana ivelany. Andramo indray.",
     "Profil indisponible": "Tsy misy ny mombamomba",
     "Chargement de votre compte...": "Maka ny kaontinao..."
   }

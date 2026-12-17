@@ -1,4 +1,4 @@
-import { request } from './client';
+import { API_URL, request } from './client';
 import type { AuthMe, AuthRefreshResponse, User } from '../types';
 export const AUTH_STATE_CHANGED_EVENT = 'nova-auth-state-changed';
 
@@ -31,5 +31,19 @@ export const authApi = {
       data: { code },
     }),
   me: () => request<AuthMe>('/auth/me'),
+  oauthStartUrl: (
+    provider: 'google' | 'facebook',
+    redirects?: { successRedirect?: string; failureRedirect?: string },
+  ) => {
+    const params = new URLSearchParams();
+    if (redirects?.successRedirect) {
+      params.set('success_redirect', redirects.successRedirect);
+    }
+    if (redirects?.failureRedirect) {
+      params.set('failure_redirect', redirects.failureRedirect);
+    }
+    const query = params.toString();
+    return `${API_URL}/auth/oauth/${provider}/start${query ? `?${query}` : ''}`;
+  },
 };
 export default authApi;

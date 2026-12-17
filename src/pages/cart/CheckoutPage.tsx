@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -38,6 +38,8 @@ export const CheckoutPage = () => {
   const [phone, setPhone] = useState('');
   const [note, setNote] = useState('');
   const [error, setError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const submissionInProgress = useRef(false);
   const subtotal = items.reduce((sum, item) => sum + item.price * item.qty, 0);
   const fee =
     delivery === 'express' ? 20000 : delivery === 'pickup' ? 0 : 12000;
@@ -65,20 +67,34 @@ export const CheckoutPage = () => {
     setError('');
     setStep(step + 1);
   };
-  const submit = () => {
+  const submit = async () => {
+    if (submissionInProgress.current) return;
     if (!address && delivery !== 'pickup') {
       setError(t('extra.addressRequiredError'));
       return;
     }
-    void checkoutApi
-      .createOrder({
+    submissionInProgress.current = true;
+    setIsSubmitting(true);
+    setError('');
+    try {
+      const orders = await checkoutApi.createOrder({
         addressId: address?.id,
         deliveryMethod: delivery,
         paymentMethod: payment,
         paymentPhoneNumber: phone.trim() || undefined,
         note: note.trim() || undefined,
-      })
-      .then((orders) => navigate(`/orders/${orders[0]?.id || ''}`));
+      });
+      if (!orders[0]?.id) {
+        setError(t('extra.checkoutError'));
+        return;
+      }
+      navigate(`/orders/${orders[0].id}`);
+    } catch {
+      setError(t('extra.checkoutError'));
+    } finally {
+      submissionInProgress.current = false;
+      setIsSubmitting(false);
+    }
   };
   if (!items.length)
     return (
@@ -282,7 +298,11 @@ export const CheckoutPage = () => {
                 <ArrowLeft size={17} /> {t('actions.back')}
               </Button>
             )}
-            <Button onClick={step === 3 ? submit : next}>
+            <Button
+              onClick={step === 3 ? submit : next}
+              disabled={step === 3 && isSubmitting}
+              aria-busy={step === 3 && isSubmitting}
+            >
               {step === 3 ? t('actions.confirm') : t('actions.continue')}
               <ArrowRight size={17} />
             </Button>
