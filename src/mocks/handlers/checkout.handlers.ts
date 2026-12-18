@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../utils/api';
 import { http, HttpResponse } from 'msw';
 import { db, currentUserId, findProduct, findStore } from '../utils/mock-db';
 import { notFound } from '../utils/responses';
@@ -5,7 +6,7 @@ import { notFound } from '../utils/responses';
 const uid = () => currentUserId.value;
 
 export const checkoutHandlers = [
-  http.post('/checkout', async ({ request }) => {
+  http.post(`${API_ORIGIN}/checkout`, async ({ request }) => {
     const body = (await request.json()) as any;
     const cart = db.carts[uid()] ?? { items: [], subtotal: 0 };
     const orderItems = cart.items.map((it: any) => ({
@@ -40,18 +41,18 @@ export const checkoutHandlers = [
     return HttpResponse.json([order], { status: 201 });
   }),
 
-  http.get('/orders', () => {
+  http.get(`${API_ORIGIN}/orders`, () => {
     const items = db.orders.filter((o) => o.buyerId === uid());
     return HttpResponse.json({ data: items });
   }),
 
-  http.get('/orders/:id', ({ params }) => {
+  http.get(`${API_ORIGIN}/orders/:id`, ({ params }) => {
     const o = db.orders.find((x) => x.id === params.id);
     if (!o) return notFound();
     return HttpResponse.json(o);
   }),
 
-  http.patch('/orders/:id', ({ params }) => {
+  http.patch(`${API_ORIGIN}/orders/:id`, ({ params }) => {
     const o = db.orders.find((x) => x.id === params.id);
     if (!o) return notFound();
     o.status = 'cancelled';

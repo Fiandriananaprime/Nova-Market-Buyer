@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../utils/api';
 import { http, HttpResponse } from 'msw';
 import { db, currentUserId, findUser } from '../utils/mock-db';
 import { ok, badRequest, unauthorized, notFound } from '../utils/responses';
@@ -5,11 +6,11 @@ import { ok, badRequest, unauthorized, notFound } from '../utils/responses';
 const API = '';
 
 export const authHandlers = [
-  http.get('/auth/access/csrf', () =>
+  http.get(`${API_ORIGIN}/auth/access/csrf`, () =>
     HttpResponse.json({ csrfToken: 'mock-csrf-token' }),
   ),
 
-  http.post('/auth/register', async ({ request }) => {
+  http.post(`${API_ORIGIN}/auth/register`, async ({ request }) => {
     const body = (await request.json()) as any;
     const user: any = {
       id: `user-${db.users.length + 1}`,
@@ -41,7 +42,7 @@ export const authHandlers = [
     return HttpResponse.json(safe, { status: 201 });
   }),
 
-  http.post('/auth/login', async ({ request }) => {
+  http.post(`${API_ORIGIN}/auth/login`, async ({ request }) => {
     const body = (await request.json()) as any;
     const user = db.users.find(
       (u) =>
@@ -60,33 +61,33 @@ export const authHandlers = [
     return HttpResponse.json(safe);
   }),
 
-  http.post('/auth/logout', () => {
+  http.post(`${API_ORIGIN}/auth/logout`, () => {
     return new HttpResponse(null, { status: 204 });
   }),
 
-  http.post('/auth/refresh', () => {
+  http.post(`${API_ORIGIN}/auth/refresh`, () => {
     const user = findUser(currentUserId.value);
     if (!user) return unauthorized();
     return HttpResponse.json({ user: (({ password, ...rest }) => rest)(user), expiresAt: new Date(Date.now() + 3600000).toISOString() });
   }),
 
-  http.post('/auth/forgot-password', async () => {
+  http.post(`${API_ORIGIN}/auth/forgot-password`, async () => {
     return HttpResponse.json({ ok: true });
   }),
 
-  http.post('/auth/email/verify', async () => {
+  http.post(`${API_ORIGIN}/auth/email/verify`, async () => {
     const user = findUser(currentUserId.value);
     if (user) user.emailVerified = true;
     return HttpResponse.json({ ok: true });
   }),
 
-  http.post('/auth/phone/verify', async () => {
+  http.post(`${API_ORIGIN}/auth/phone/verify`, async () => {
     const user = findUser(currentUserId.value);
     if (user) user.phoneVerified = true;
     return HttpResponse.json({ ok: true });
   }),
 
-  http.get('/auth/me', () => {
+  http.get(`${API_ORIGIN}/auth/me`, () => {
     const user = findUser(currentUserId.value);
     if (!user) return unauthorized();
     return HttpResponse.json({
@@ -101,10 +102,10 @@ export const authHandlers = [
     });
   }),
 
-  http.post('/auth/sudo/:channel', () => HttpResponse.json({ ok: true })),
-  http.post('/auth/sudo/:channel/verify', () => HttpResponse.json({ ok: true })),
+  http.post(`${API_ORIGIN}/auth/sudo/:channel`, () => HttpResponse.json({ ok: true })),
+  http.post(`${API_ORIGIN}/auth/sudo/:channel/verify`, () => HttpResponse.json({ ok: true })),
 
-  http.get('/auth/oauth/:provider/start', ({ request }) => {
+  http.get(`${API_ORIGIN}/auth/oauth/:provider/start`, ({ request }) => {
     const url = new URL(request.url);
     return HttpResponse.redirect(url.origin + '/', 302);
   }),
