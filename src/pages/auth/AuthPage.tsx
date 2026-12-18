@@ -1,7 +1,18 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Eye,
+  EyeOff,
+  Heart,
+  Loader2,
+  ShieldCheck,
+  Truck,
+} from 'lucide-react';
 import loginImage from '../../imports/login.jpg';
+import largeLogo from '../../imports/LargeNova.png';
+import novaSign from '../../imports/NovaSign.png';
 import { Button, Field, useShop } from '../../components/ui';
 import { AUTH_STATE_CHANGED_EVENT, authApi, NovaApiError } from '../../lib/api';
 import { WICKER_BASKET_WARMUP_EVENT } from '../../lib/wickerBasketModel';
@@ -36,6 +47,14 @@ const FacebookIcon = () => (
   </svg>
 );
 
+const BrandMark = ({ compact = false }: { compact?: boolean }) => (
+  <img
+    src={largeLogo}
+    alt="NovaMarket"
+    className={`w-auto object-contain ${compact ? 'h-7' : 'h-8'}`}
+  />
+);
+
 export const AuthPage = ({
   mode,
 }: {
@@ -45,13 +64,19 @@ export const AuthPage = ({
   const { notify } = useShop();
   const navigate = useNavigate();
   const location = useLocation();
-  const [contact, setContact] = useState('email');
+  const [contact, setContact] = useState<'email' | 'phone'>('email');
+  const [showPassword, setShowPassword] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [info, setInfo] = useState<string | null>(null);
+
   useEffect(() => {
     const code = new URLSearchParams(location.search).get('oauth_error');
     if (!code) return;
     notify(t(oauthErrorKey(code)));
     navigate('/auth/login', { replace: true });
   }, [location.search, navigate, notify, t]);
+
   const title = t({
     login: 'Heureux de vous revoir.',
     register: "Bienvenue dans l'aventure.",
@@ -59,227 +84,385 @@ export const AuthPage = ({
     'verify-email': 'Vérifiez votre e-mail.',
     'verify-phone': 'Vérifiez votre numéro.',
   }[mode]);
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (submitting) return;
+    const form = new FormData(event.currentTarget);
+    setError(null);
+    setInfo(null);
+    setSubmitting(true);
+    try {
+      if (mode === 'login') {
+        await authApi.login({
+          identifier: String(form.get('identifier')).trim(),
+          password: String(form.get('password')),
+        });
+        window.dispatchEvent(new Event(AUTH_STATE_CHANGED_EVENT));
+        window.dispatchEvent(new Event(WICKER_BASKET_WARMUP_EVENT));
+        notify('Connexion réussie');
+        navigate('/');
+      } else if (mode === 'register') {
+        const contactValue = String(form.get('contact')).trim();
+        await authApi.register({
+          firstName: String(form.get('firstName')).trim(),
+          lastName: String(form.get('lastName')).trim(),
+          password: String(form.get('password')),
+          ...(contact === 'email'
+            ? { email: contactValue }
+            : { phone: contactValue }),
+        });
+        notify('Compte créé. Vérifiez votre contact.');
+        navigate(
+          contact === 'email'
+            ? '/auth/verify-email'
+            : '/auth/verify-phone',
+        );
+      } else if (mode === 'forgot') {
+        await authApi.forgotPassword(String(form.get('identifier')).trim());
+        setInfo(t('Si un compte correspond à ces informations, les instructions ont été envoyées.'));
+        notify('Instructions envoyées si le compte existe');
+      } else {
+        await (
+          mode === 'verify-email'
+            ? authApi.verifyEmail
+            : authApi.verifyPhone
+        )(String(form.get('code')).trim());
+        notify('Vérification réussie');
+        navigate('/auth/login');
+      }
+    } catch (caught) {
+      const message =
+        caught instanceof NovaApiError
+          ? mode === 'login' && caught.code === 'INVALID_CREDENTIALS'
+            ? 'E-mail, téléphone ou mot de passe incorrect.'
+            : caught.message
+          : 'Impossible de contacter le serveur';
+      setError(message);
+      notify(message);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const submitLabel =
+    mode === 'login'
+      ? 'Se connecter'
+      : mode === 'register'
+        ? 'Créer mon compte'
+        : mode === 'forgot'
+          ? 'Envoyer les instructions'
+          : 'Vérifier le code';
+
+  const isAuthForm = mode === 'login' || mode === 'register';
+
   return (
-    <div className="grid min-h-screen grid-cols-[1.1fr_0.9fr] max-[800px]:grid-cols-1">
-      <div className="relative flex min-h-screen flex-col justify-center overflow-hidden bg-[var(--color-smart-blue-950)] p-[clamp(25px,5vw,80px)] text-white max-[800px]:min-h-[360px] max-[800px]:p-5">
+    <div className="relative min-h-[100dvh] w-full overflow-x-hidden bg-[var(--color-surface)] lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+      {/* Brand panel (desktop) */}
+      <aside className="relative hidden min-h-[100dvh] flex-col justify-between overflow-hidden bg-[var(--color-smart-blue-950)] p-10 text-white lg:flex xl:p-14">
         <div
           aria-hidden="true"
           className="absolute inset-0"
           style={{
-            backgroundImage: `linear-gradient(to bottom, transparent 56%, rgba(11,23,51,0.24) 72%, rgba(11,23,51,0.68) 88%, var(--color-smart-blue-950) 100%), radial-gradient(circle at top left, rgba(30,192,176,0.22), transparent 28%), linear-gradient(90deg, rgba(8,61,59,0.64) 0%, rgba(8,61,59,0.28) 36%, rgba(8,61,59,0.56) 100%), url("${loginImage}")`,
+            backgroundImage: `linear-gradient(to bottom, rgba(11,23,51,0.55) 0%, rgba(11,23,51,0.35) 40%, rgba(11,23,51,0.82) 100%), linear-gradient(120deg, rgba(8,61,59,0.55) 0%, rgba(8,61,59,0.1) 55%), url("${loginImage}")`,
             backgroundPosition: 'center',
             backgroundSize: 'cover',
           }}
         />
-        <div className="relative z-10 max-w-[420px]">
-          <span className="mb-3 block font-[Manrope] text-[10px] font-extrabold tracking-[0.19em] text-white uppercase">NOVA MARKETPLACE</span>
-          <h2 className="mt-4 font-['Playfair_Display'] text-[clamp(30px,3.5vw,52px)] font-normal leading-[1.08] text-white">{t('Votre prochaine découverte commence ici.')}</h2>
-          <p className="mt-5 max-w-[350px] text-[13px] leading-[1.8] text-[rgba(255,253,251,0.78)]">
+        <div
+          aria-hidden="true"
+          className="absolute -top-24 -left-24 size-80 rounded-full bg-[var(--color-tropical-teal-400)]/20 blur-3xl"
+        />
+
+        <div className="relative z-10 flex items-center gap-3">
+          <span className="inline-flex items-center rounded-2xl bg-white px-3 py-2 shadow-[0_12px_30px_-12px_rgba(0,0,0,0.45)]">
+            <img src={largeLogo} alt="NovaMarket" className="h-8 w-auto object-contain" />
+          </span>
+        </div>
+
+        <div className="relative z-10 max-w-[460px]">
+          <h2 className="font-['Playfair_Display'] text-[clamp(32px,3.2vw,48px)] leading-[1.08] font-normal text-white">
+            {t('Votre prochaine découverte commence ici.')}
+          </h2>
+          <p className="mt-5 max-w-[380px] text-sm leading-7 text-white/75">
             Un marché de belles choses, de belles rencontres et de nouvelles
             histoires.
           </p>
+
+          <ul className="mt-8 space-y-3">
+            {[
+              { icon: Truck, label: t('Suivez vos commandes en temps réel') },
+              { icon: Heart, label: t('Retrouvez vos favoris sur tous vos appareils') },
+              { icon: ShieldCheck, label: t('Paiement sécurisé et boutiques vérifiées') },
+            ].map(({ icon: Icon, label }) => (
+              <li key={label} className="flex items-center gap-3 text-[13px] text-white/85">
+                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-white/10 text-white">
+                  <Icon size={15} aria-hidden="true" />
+                </span>
+                <span className="min-w-0 break-words">{label}</span>
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
-      <div className="flex min-h-screen flex-col px-[clamp(25px,8vw,130px)] py-8">
-        <Link to="/" className="mb-10 inline-flex items-center gap-2 text-[11px] text-[var(--color-ink-muted)] hover:text-[var(--color-smart-blue-950)]">
-          <ArrowLeft size={16} /> {t('Retour à la boutique')}
-        </Link>
-        <div className="m-auto w-full max-w-[470px]">
-          <span className="mb-3 block font-[Manrope] text-[10px] font-extrabold tracking-[0.19em] text-smart-blue-600 uppercase">{t('MON ESPACE NOVAMARKET')}</span>
-          <h1 className="mt-4 font-['Playfair_Display'] text-[clamp(34px,4vw,55px)] font-normal leading-[1.08]">{title}</h1>
-          <p className="mt-4 text-[13px] text-[var(--color-ink-muted)]">
-            {mode === 'login'
-              ? 'Connectez-vous pour retrouver toutes vos découvertes.'
-              : mode === 'register'
-                ? 'Créez votre espace en quelques instants.'
-                : 'Nous vous accompagnons à chaque étape.'}
+
+        <div className="relative z-10 flex items-center justify-between gap-4">
+          <p className="text-[11px] text-white/50">
+            © {new Date().getFullYear()} Nova Market
           </p>
-          {(mode === 'login' || mode === 'register') && (
-            <div className="mb-6">
-              <div className="grid gap-3">
-                {(
-                  [
-                    ['google', 'Continuer avec Google', GoogleIcon],
-                    ['facebook', 'Continuer avec Facebook', FacebookIcon],
-                  ] as const
-                ).map(([provider, label, Icon]) => (
-                  <a
-                    key={provider}
-                    href={authApi.oauthStartUrl(provider, {
-                      successRedirect: `${window.location.origin}/`,
-                      failureRedirect: `${window.location.origin}/auth/login`,
-                    })}
-                    className="flex w-full items-center justify-center gap-2.5 rounded-full border border-[var(--color-parchment-200)] bg-white px-4 py-3 text-[12px] font-bold text-[var(--color-smart-blue-950)] no-underline transition-colors hover:border-[var(--color-smart-blue-950)]"
-                  >
-                    <Icon />
-                    <span>{t(label)}</span>
-                  </a>
-                ))}
-              </div>
-              <div className="my-5 flex items-center gap-3 text-[10px] font-extrabold tracking-[0.15em] text-[var(--color-ink-subtle)] uppercase">
-                <span className="h-px flex-1 bg-[var(--color-parchment-200)]" />
-                <span>{t('ou')}</span>
-                <span className="h-px flex-1 bg-[var(--color-parchment-200)]" />
-              </div>
-            </div>
-          )}
-          <form
-            onSubmit={async (e) => {
-              e.preventDefault();
-              const form = new FormData(e.currentTarget);
-              try {
-                if (mode === 'login') {
-                  await authApi.login({
-                    identifier: String(form.get('identifier')),
-                    password: String(form.get('password')),
-                  });
-                  window.dispatchEvent(new Event(AUTH_STATE_CHANGED_EVENT));
-                  window.dispatchEvent(new Event(WICKER_BASKET_WARMUP_EVENT));
-                  notify('Connexion réussie');
-                  navigate('/');
-                } else if (mode === 'register') {
-                  const contactValue = String(form.get('contact'));
-                  await authApi.register({
-                    firstName: String(form.get('firstName')),
-                    lastName: String(form.get('lastName')),
-                    password: String(form.get('password')),
-                    ...(contact === 'email'
-                      ? { email: contactValue }
-                      : { phone: contactValue }),
-                  });
-                  notify('Compte créé. Vérifiez votre contact.');
-                  navigate(
-                    contact === 'email'
-                      ? '/auth/verify-email'
-                      : '/auth/verify-phone',
-                  );
-                } else if (mode === 'forgot') {
-                  await authApi.forgotPassword(String(form.get('identifier')));
-                  notify('Instructions envoyées si le compte existe');
-                } else {
-                  await (
-                    mode === 'verify-email'
-                      ? authApi.verifyEmail
-                      : authApi.verifyPhone
-                  )(String(form.get('code')));
-                  notify('Vérification réussie');
-                  navigate('/auth/login');
-                }
-              } catch (error) {
-                notify(
-                  error instanceof NovaApiError
-                    ? mode === 'login' && error.code === 'INVALID_CREDENTIALS'
-                      ? 'E-mail, téléphone ou mot de passe incorrect.'
-                      : error.message
-                    : 'Impossible de contacter le serveur',
-                );
-              }
-            }}
+          <span className="inline-flex items-center rounded-xl bg-white/90 px-2.5 py-1.5">
+            <img src={novaSign} alt="" aria-hidden="true" className="h-6 w-auto object-contain" />
+          </span>
+        </div>
+      </aside>
+
+      {/* Form panel */}
+      <div className="flex min-h-[100dvh] min-w-0 flex-col px-4 py-5 sm:px-8 sm:py-8 lg:px-10 xl:px-16">
+        <div className="flex items-center justify-between gap-3 lg:hidden">
+          <Link to="/" aria-label={t('Retour à la boutique')}>
+            <BrandMark compact />
+          </Link>
+          <Link
+            to="/"
+            className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-[var(--color-parchment-200)] px-3 text-[11px] font-bold text-[var(--color-ink-muted)]"
           >
-            {mode === 'register' && (
-              <>
-                <div className="grid grid-cols-2 gap-4 max-[500px]:grid-cols-1">
-                  <Field label="Prénom" name="firstName" required />
-                  <Field label="Nom" name="lastName" required />
-                </div>
-                <div className="my-4 flex border-b border-[var(--color-parchment-200)]">
-                  <button
-                    type="button"
-                    className={`border-0 border-b-2 bg-transparent px-0 py-3 mr-6 text-[12px] font-bold ${contact === 'email' ? 'border-[var(--color-smart-blue-950)] text-[var(--color-smart-blue-950)]' : 'border-transparent text-[var(--color-ink-subtle)]'}`}
-                    onClick={() => setContact('email')}
-                  >
-                    E-mail
-                  </button>
-                  <button
-                    type="button"
-                    className={`border-0 border-b-2 bg-transparent px-0 py-3 text-[12px] font-bold ${contact === 'phone' ? 'border-[var(--color-smart-blue-950)] text-[var(--color-smart-blue-950)]' : 'border-transparent text-[var(--color-ink-subtle)]'}`}
-                    onClick={() => setContact('phone')}
-                  >
-                    Téléphone
-                  </button>
-                </div>
-              </>
-            )}
-            {mode === 'login' && (
-              <Field
-                label="E-mail ou téléphone"
-                name="identifier"
-                placeholder="vous@exemple.mg ou +261..."
-                required
-              />
-            )}
-            {mode === 'register' && (
-              <Field
-                label={
-                  contact === 'email' ? 'Adresse e-mail' : 'Numéro de téléphone'
-                }
-                name="contact"
-                type={contact === 'email' ? 'email' : 'tel'}
-                required
-              />
-            )}
-            {mode === 'forgot' && (
-              <Field label="E-mail ou téléphone" name="identifier" required />
-            )}
-            {mode.startsWith('verify') && (
-              <Field
-                label="Code de vérification"
-                name="code"
-                inputMode="numeric"
-                minLength={4}
-                maxLength={10}
-                required
-              />
-            )}
-            {(mode === 'login' || mode === 'register') && (
-              <Field
-                label="Mot de passe"
-                name="password"
-                type="password"
-                minLength={8}
-                required
-              />
-            )}
-            {mode === 'login' && (
-              <Link className="my-3 block text-right text-[11px] font-bold text-[var(--color-smart-blue-800)]" to="/auth/forgot">
-                Mot de passe oublié ?
-              </Link>
-            )}
-            <Button className="w-full" type="submit">
+            <ArrowLeft size={14} aria-hidden="true" />
+            {t('Retour à la boutique')}
+          </Link>
+        </div>
+
+        <div className="mx-auto flex w-full max-w-[440px] flex-1 flex-col justify-center py-6 sm:py-8">
+          <Link
+            to="/"
+            className="mb-6 hidden min-h-10 items-center gap-2 self-start text-xs font-semibold text-[var(--color-ink-muted)] transition-colors hover:text-[var(--color-smart-blue-950)] lg:inline-flex"
+          >
+            <ArrowLeft size={15} aria-hidden="true" /> {t('Retour à la boutique')}
+          </Link>
+
+          <div className="w-full min-w-0 rounded-3xl border border-[var(--color-border-soft)] bg-white p-5 shadow-[0_24px_60px_-24px_rgba(11,23,51,0.22)] sm:p-8">
+            <span className="mb-2 block font-[Manrope] text-[10px] font-extrabold tracking-[0.19em] text-smart-blue-600 uppercase">
+              {t('MON ESPACE NOVAMARKET')}
+            </span>
+            <h1 className="font-['Playfair_Display'] text-[clamp(28px,3.2vw,38px)] leading-[1.12] font-normal break-words text-[var(--color-smart-blue-950)]">
+              {title}
+            </h1>
+            <p className="mt-3 text-[13px] leading-6 text-[var(--color-ink-muted)]">
               {mode === 'login'
-                ? 'Se connecter'
+                ? 'Connectez-vous pour retrouver toutes vos découvertes.'
                 : mode === 'register'
-                  ? 'Créer mon compte'
-                  : mode === 'forgot'
-                    ? 'Envoyer les instructions'
-                    : 'Vérifier le code'}
-              <ArrowRight size={17} />
-            </Button>
-          </form>
-          <div className="mt-7 text-center text-[12px] text-[var(--color-ink-muted)]">
-            {mode === 'login' ? (
-              <>
-                Pas encore de compte ?{' '}
-                <Link to="/auth/register">{t('Créer un compte')}</Link>
-              </>
-            ) : (
-              <>
-                Vous avez déjà un compte ?{' '}
-                <Link to="/auth/login">{t('Se connecter')}</Link>
-              </>
+                  ? 'Créez votre espace en quelques instants.'
+                  : 'Nous vous accompagnons à chaque étape.'}
+            </p>
+
+            {isAuthForm && (
+              <div className="mt-6">
+                <div className="grid gap-2.5">
+                  {(
+                    [
+                      ['google', 'Continuer avec Google', GoogleIcon],
+                      ['facebook', 'Continuer avec Facebook', FacebookIcon],
+                    ] as const
+                  ).map(([provider, label, Icon]) => (
+                    <a
+                      key={provider}
+                      href={authApi.oauthStartUrl(provider, {
+                        successRedirect: `${window.location.origin}/`,
+                        failureRedirect: `${window.location.origin}/auth/login`,
+                      })}
+                      className="flex min-h-11 w-full items-center justify-center gap-2.5 rounded-xl border border-[var(--color-parchment-200)] bg-white px-4 py-2.5 text-[12px] font-bold text-[var(--color-smart-blue-950)] no-underline transition-colors hover:border-[var(--color-smart-blue-500)] hover:bg-[var(--color-smart-blue-50)]"
+                    >
+                      <Icon />
+                      <span className="min-w-0 truncate">{t(label)}</span>
+                    </a>
+                  ))}
+                </div>
+                <div className="my-5 flex items-center gap-3 text-[10px] font-extrabold tracking-[0.15em] text-[var(--color-ink-subtle)] uppercase">
+                  <span className="h-px flex-1 bg-[var(--color-parchment-200)]" />
+                  <span>{t('ou')}</span>
+                  <span className="h-px flex-1 bg-[var(--color-parchment-200)]" />
+                </div>
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit} noValidate={false} className="space-y-4">
+              {error && (
+                <div
+                  role="alert"
+                  aria-live="assertive"
+                  className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs leading-5 font-semibold text-red-700"
+                >
+                  {error}
+                </div>
+              )}
+              {info && (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs leading-5 font-semibold text-emerald-800"
+                >
+                  {info}
+                </div>
+              )}
+
+              {mode === 'register' && (
+                <>
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <Field label="Prénom" name="firstName" autoComplete="given-name" required />
+                    <Field label="Nom" name="lastName" autoComplete="family-name" required />
+                  </div>
+                  <div
+                    className="flex gap-6 border-b border-[var(--color-parchment-200)]"
+                    role="tablist"
+                    aria-label={t('Moyen de contact')}
+                  >
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={contact === 'email'}
+                      className={`-mb-px border-0 border-b-2 bg-transparent px-0 py-2.5 text-[12px] font-bold transition-colors ${
+                        contact === 'email'
+                          ? 'border-[var(--color-smart-blue-950)] text-[var(--color-smart-blue-950)]'
+                          : 'border-transparent text-[var(--color-ink-subtle)] hover:text-[var(--color-smart-blue-950)]'
+                      }`}
+                      onClick={() => setContact('email')}
+                    >
+                      E-mail
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={contact === 'phone'}
+                      className={`-mb-px border-0 border-b-2 bg-transparent px-0 py-2.5 text-[12px] font-bold transition-colors ${
+                        contact === 'phone'
+                          ? 'border-[var(--color-smart-blue-950)] text-[var(--color-smart-blue-950)]'
+                          : 'border-transparent text-[var(--color-ink-subtle)] hover:text-[var(--color-smart-blue-950)]'
+                      }`}
+                      onClick={() => setContact('phone')}
+                    >
+                      Téléphone
+                    </button>
+                  </div>
+                </>
+              )}
+
+              {mode === 'login' && (
+                <Field
+                  label="E-mail ou téléphone"
+                  name="identifier"
+                  placeholder="vous@exemple.mg ou +261..."
+                  autoComplete="username"
+                  required
+                />
+              )}
+              {mode === 'register' && (
+                <Field
+                  label={
+                    contact === 'email' ? 'Adresse e-mail' : 'Numéro de téléphone'
+                  }
+                  name="contact"
+                  type={contact === 'email' ? 'email' : 'tel'}
+                  autoComplete={contact === 'email' ? 'email' : 'tel'}
+                  required
+                />
+              )}
+              {mode === 'forgot' && (
+                <Field label="E-mail ou téléphone" name="identifier" autoComplete="username" required />
+              )}
+              {mode.startsWith('verify') && (
+                <Field
+                  label="Code de vérification"
+                  name="code"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  minLength={4}
+                  maxLength={10}
+                  required
+                />
+              )}
+
+              {isAuthForm && (
+                <div className="relative">
+                  <Field
+                    label="Mot de passe"
+                    name="password"
+                    type={showPassword ? 'text' : 'password'}
+                    autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+                    minLength={8}
+                    required
+                    className="pr-12"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((value) => !value)}
+                    aria-label={showPassword ? t('Masquer le mot de passe') : t('Afficher le mot de passe')}
+                    aria-pressed={showPassword}
+                    className="absolute right-1.5 bottom-1.5 grid size-9 place-items-center rounded-lg text-[var(--color-ink-subtle)] transition-colors hover:bg-[var(--color-parchment-50)] hover:text-[var(--color-smart-blue-950)]"
+                  >
+                    {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+                  </button>
+                </div>
+              )}
+
+              {mode === 'login' && (
+                <div className="flex justify-end">
+                  <Link
+                    className="inline-flex min-h-9 items-center text-[11px] font-bold text-[var(--color-smart-blue-700)] hover:underline"
+                    to="/auth/forgot"
+                  >
+                    Mot de passe oublié ?
+                  </Link>
+                </div>
+              )}
+
+              <Button
+                className="mt-1 w-full"
+                type="submit"
+                disabled={submitting}
+                aria-busy={submitting}
+              >
+                {submitting ? (
+                  <>
+                    <Loader2 size={17} className="animate-spin" aria-hidden="true" />
+                    {mode === 'login' ? 'Connexion...' : 'Envoi...'}
+                  </>
+                ) : (
+                  <>
+                    {submitLabel}
+                    <ArrowRight size={17} aria-hidden="true" />
+                  </>
+                )}
+              </Button>
+            </form>
+
+            <div className="mt-6 border-t border-[var(--color-border-soft)] pt-5 text-center text-[12px] text-[var(--color-ink-muted)]">
+              {mode === 'login' ? (
+                <>
+                  Pas encore de compte ?{' '}
+                  <Link className="font-bold text-[var(--color-smart-blue-700)] hover:underline" to="/auth/register">
+                    {t('Créer un compte')}
+                  </Link>
+                </>
+              ) : (
+                <>
+                  Vous avez déjà un compte ?{' '}
+                  <Link className="font-bold text-[var(--color-smart-blue-700)] hover:underline" to="/auth/login">
+                    {t('Se connecter')}
+                  </Link>
+                </>
+              )}
+            </div>
+
+            {isAuthForm && (
+              <p className="mt-3 text-center text-[12px] leading-5 text-[var(--color-ink-muted)]">
+                Vous souhaitez vendre ?{' '}
+                <Link
+                  className="font-bold text-[var(--color-black-800)] underline underline-offset-2"
+                  to="/auth/register-seller"
+                >
+                  Découvrir le parcours vendeur
+                </Link>
+              </p>
             )}
           </div>
-          {(mode === 'login' || mode === 'register') && (
-            <p className="mt-4 text-center text-[12px] text-[var(--color-ink-muted)]">
-              Vous souhaitez vendre ?{' '}
-              <Link
-                className="font-bold text-[var(--color-black-800)] underline underline-offset-2"
-                to="/auth/register-seller"
-              >
-                Découvrir le parcours vendeur
-              </Link>
-            </p>
-          )}
         </div>
       </div>
     </div>

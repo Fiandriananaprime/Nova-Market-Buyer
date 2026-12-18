@@ -2,26 +2,54 @@ import axios, {
   AxiosError,
   type AxiosRequestConfig,
 } from 'axios';
+import i18n from '../../i18n';
 
 export const API_URL = import.meta.env.VITE_API_URL.replace(/\/+$/, '');
 
 export type ApiErrorPayload = {
-  error?: { code?: string; message?: string; details?: unknown[] };
+  error?: { code?: string; message?: string; details?: unknown[] } | string;
+  message?: string;
 };
 export class NovaApiError extends Error {
   status: number;
   code?: string;
   constructor(status: number, payload: ApiErrorPayload) {
-    super(payload.error?.message || `La requête a échoué (${status})`);
+    const error = payload?.error;
+    const code = typeof error === 'object' ? error?.code : undefined;
+    const notImplemented = status === 501 || code === 'NOT_IMPLEMENTED';
+    const message = notImplemented
+      ? i18n.t('common:comingSoon', { defaultValue: 'Bientôt disponible' })
+      : (typeof error === 'string' ? error : error?.message) ||
+        payload?.message ||
+        `La requête a échoué (${status})`;
+    super(message);
     this.name = 'NovaApiError';
     this.status = status;
-    this.code = payload.error?.code;
+    this.code = code;
   }
 }
 
+export const isNotImplementedError = (error: unknown): boolean =>
+  error instanceof NovaApiError &&
+  (error.status === 501 || error.code === 'NOT_IMPLEMENTED');
+
 let csrfToken: string | null = null;
+let csrfPromise: Promise<string | null> | null = null;
 const responseCache = new Map<string, { value: unknown; cachedAt: number }>();
+const MAX_CACHE_ENTRIES = 100;
 const cacheLifetimeMs = 2 * 60 * 1000;
+const REQUEST_TIMEOUT_MS = 25000;
+
+/**
+ * Clears cached responses and the CSRF token. Call it on login, logout, or
+ * whenever the session changes so data from one user never leaks to another.
+ */
+export const clearClientSessionState = () => {
+  csrfToken = null;
+  csrfPromise = null;
+  responseCache.clear();
+};
+
 export const peekResponseCache = <T,>(path: string): T | undefined => {
   const cached = responseCache.get(path);
   if (!cached) return undefined;
@@ -31,6 +59,15 @@ export const peekResponseCache = <T,>(path: string): T | undefined => {
   }
   return cached.value as T;
 };
+
+const cacheResponse = (path: string, value: unknown) => {
+  if (responseCache.size >= MAX_CACHE_ENTRIES) {
+    const oldestKey = responseCache.keys().next().value;
+    if (oldestKey !== undefined) responseCache.delete(oldestKey);
+  }
+  responseCache.set(path, { value, cachedAt: Date.now() });
+};
+
 const csrfExemptPaths = new Set([
   '/auth/register',
   '/auth/login',
@@ -38,6 +75,16 @@ const csrfExemptPaths = new Set([
   '/auth/email/send-verification',
   '/auth/phone/send-verification',
 ]);
+
+const isCsrfFailure = (status: number, payload: ApiErrorPayload | undefined) => {
+  if (status !== 403) return false;
+  const error = payload?.error;
+  const text =
+    typeof error === 'string'
+      ? error
+      : `${error?.code ?? ''} ${error?.message ?? ''}`;
+  return /csrf/i.test(text);
+};
 
 export async function request<T>(
   path: string,
@@ -49,52 +96,79 @@ export async function request<T>(
     if (cached !== undefined) return cached;
   }
   if (method !== 'GET') responseCache.clear();
-  const headers: Record<string, string> = { ...(config.headers as Record<string, string>) };
-  if (
-    method !== 'GET' &&
-    method !== 'HEAD' &&
-    !csrfExemptPaths.has(path)
-  ) {
-    csrfToken ||= await getCsrfToken();
-    if (csrfToken) headers['X-CSRF-Token'] = csrfToken;
-  }
-  try {
-    const response = await axios.request<T>({
+
+  const send = async (csrfOverride?: string | null) => {
+    const headers: Record<string, string> = {
+      ...(config.headers as Record<string, string>),
+    };
+    const needsCsrf =
+      method !== 'GET' && method !== 'HEAD' && !csrfExemptPaths.has(path);
+    if (needsCsrf) {
+      const token = csrfOverride ?? (await getCsrfToken());
+      if (token) headers['X-CSRF-Token'] = token;
+    }
+    return axios.request<T>({
       ...config,
       url: `${API_URL}${path}`,
       headers,
       withCredentials: true,
+      timeout: REQUEST_TIMEOUT_MS,
       validateStatus: () => true,
     });
+  };
+
+  try {
+    let response = await send();
+    if (
+      method !== 'GET' &&
+      method !== 'HEAD' &&
+      isCsrfFailure(response.status, response.data as ApiErrorPayload)
+    ) {
+      csrfToken = null;
+      csrfPromise = null;
+      response = await send(await getCsrfToken());
+    }
+    if (response.status === 401) responseCache.clear();
     if (response.status === 204) return undefined as T;
     if (response.status < 200 || response.status >= 300)
       throw new NovaApiError(
         response.status,
         response.data as ApiErrorPayload,
       );
-    if (method === 'GET') responseCache.set(path, { value: response.data, cachedAt: Date.now() });
+    if (method === 'GET') cacheResponse(path, response.data);
     return response.data;
   } catch (error) {
     if (error instanceof NovaApiError) throw error;
     if (error instanceof AxiosError && error.response)
-      throw new NovaApiError(error.response.status, error.response.data);
+      throw new NovaApiError(
+        error.response.status,
+        error.response.data as ApiErrorPayload,
+      );
     throw error;
   }
 }
+
 export async function getCsrfToken() {
   if (csrfToken) return csrfToken;
-  try {
-    const response = await axios.get<{ csrfToken?: string }>(
-      `${API_URL}/auth/access/csrf`,
-      {
+  if (!csrfPromise) {
+    csrfPromise = axios
+      .get<{ csrfToken?: string }>(`${API_URL}/auth/access/csrf`, {
         withCredentials: true,
-      },
-    );
-    csrfToken = response.data.csrfToken || null;
-  } catch {
-    csrfToken = null;
+        timeout: REQUEST_TIMEOUT_MS,
+      })
+      .then((response) => {
+        csrfToken = response.data.csrfToken || null;
+        return csrfToken;
+      })
+      .catch(() => {
+        csrfToken = null;
+        return null;
+      })
+      .finally(() => {
+        csrfPromise = null;
+      });
   }
-  return csrfToken;
+  return csrfPromise;
 }
 export const encodeId = (id: string) => encodeURIComponent(id);
 export const json = (body: unknown): AxiosRequestConfig => ({

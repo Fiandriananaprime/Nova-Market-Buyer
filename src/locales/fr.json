@@ -72,7 +72,9 @@
     "modelLoading": {
       "label": "Chargement du modèle 3D",
       "message": "Préparation de votre espace NovaMarket…"
-    }
+    },
+    "comingSoon": "Bientôt disponible",
+    "comingSoonDescription": "Cette fonctionnalité sera disponible prochainement."
   },
   "home": {
     "hero": {
@@ -767,6 +769,93 @@
     "La connexion externe n’est pas disponible pour le moment.": "La connexion externe n’est pas disponible pour le moment.",
     "La connexion externe a échoué. Réessayez.": "La connexion externe a échoué. Réessayez.",
     "Profil indisponible": "Profil indisponible",
-    "Chargement de votre compte...": "Chargement de votre compte..."
+    "Chargement de votre compte...": "Chargement de votre compte...",
+    "Aller au contenu principal": "Aller au contenu principal",
+    "Navigation mobile": "Navigation mobile",
+    "Chargement de votre compte": {
+      "": {
+        "": {
+          "": "Chargement de votre compte..."
+        }
+      }
+    },
+    "Vos destinations préférées, toujours prêtes": {
+      "": "Vos destinations préférées, toujours prêtes."
+    },
+    "Chargement des adresses": {
+      "": {
+        "": {
+          "": "Chargement des adresses..."
+        }
+      }
+    },
+    "Nouvelle adresse": "Nouvelle adresse",
+    "Faites de NovaMarket un espace qui vous ressemble": {
+      "": "Faites de NovaMarket un espace qui vous ressemble."
+    },
+    "Enregistrement": {
+      "": {
+        "": {
+          "": "Enregistrement..."
+        }
+      }
+    },
+    "Vos données, vos choix": {
+      "": "Vos données, vos choix."
+    },
+    "Gardez le contrôle de vos accès et de vos informations": {
+      "": "Gardez le contrôle de vos accès et de vos informations."
+    },
+    "{{count}} session(s)": "{{count}} session(s)",
+    "Les autres sessions ont été fermées": {
+      "": "Les autres sessions ont été fermées."
+    },
+    "Impossible de fermer les autres sessions": {
+      "": "Impossible de fermer les autres sessions."
+    },
+    "Fermeture": {
+      "": {
+        "": {
+          "": "Fermeture..."
+        }
+      }
+    },
+    "Fermer les autres sessions": "Fermer les autres sessions",
+    "Session actuelle": "Session actuelle",
+    "Révoquer": "Révoquer",
+    "Si un compte correspond à ces informations, les instructions ont été envoyées": {
+      "": "Si un compte correspond à ces informations, les instructions ont été envoyées."
+    },
+    "Votre prochaine découverte commence ici": {
+      "": "Votre prochaine découverte commence ici."
+    },
+    "Moyen de contact": "Moyen de contact",
+    "Masquer le mot de passe": "Masquer le mot de passe",
+    "Afficher le mot de passe": "Afficher le mot de passe",
+    "Choisissez une adresse enregistrée": {
+      "": "Choisissez une adresse enregistrée."
+    },
+    "La meilleure option selon votre envie": {
+      "": "La meilleure option selon votre envie."
+    },
+    "Choisissez votre moyen de paiement préféré": {
+      "": "Choisissez votre moyen de paiement préféré."
+    },
+    "Vérifiez les détails de votre commande avant de confirmer": {
+      "": "Vérifiez les détails de votre commande avant de confirmer."
+    },
+    "Instructions pour la livraison": {
+      "": {
+        "": {
+          "": "Instructions pour la livraison..."
+        }
+      }
+    },
+    "Image {{n}}": "Image {{n}}",
+    "Choisi avec intention": {
+      "": "Choisi avec intention."
+    },
+    "Suivez vos commandes en temps réel": "Suivez vos commandes en temps réel",
+    "Retrouvez vos favoris sur tous vos appareils": "Retrouvez vos favoris sur tous vos appareils"
   }
 }

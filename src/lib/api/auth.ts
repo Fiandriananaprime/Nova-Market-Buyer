@@ -1,4 +1,4 @@
-import { API_URL, request } from './client';
+import { API_URL, clearClientSessionState, request } from './client';
 import type { AuthMe, AuthRefreshResponse, User } from '../types';
 export const AUTH_STATE_CHANGED_EVENT = 'nova-auth-state-changed';
 
@@ -10,10 +10,27 @@ export const authApi = {
     email?: string;
     phone?: string;
   }) =>
-    request<User>('/auth/register', { method: 'POST', data: body }),
+    request<User>('/auth/register', { method: 'POST', data: body }).then(
+      (user) => {
+        clearClientSessionState();
+        return user;
+      },
+    ),
   login: (body: { identifier: string; password: string; remember?: boolean }) =>
-    request<User>('/auth/login', { method: 'POST', data: body }),
-  logout: () => request<void>('/auth/logout', { method: 'POST' }),
+    request<User>('/auth/login', { method: 'POST', data: body }).then(
+      (user) => {
+        // Never reuse cached data or CSRF tokens from a previous session.
+        clearClientSessionState();
+        return user;
+      },
+    ),
+  logout: async () => {
+    try {
+      await request<void>('/auth/logout', { method: 'POST' });
+    } finally {
+      clearClientSessionState();
+    }
+  },
   refresh: () => request<AuthRefreshResponse>('/auth/refresh', { method: 'POST' }),
   forgotPassword: (identifier: string) =>
     request('/auth/forgot-password', {
