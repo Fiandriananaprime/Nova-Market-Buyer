@@ -10,8 +10,8 @@ const categories = [
   'Baskets', 'Spices', 'Art', 'Music', 'Clothing'
 ];
 
-const firstNames = ['Andry','Nomena','Tiana','Lova','Hery','Miora','Fara','Ravo','Lalaina','Voahirana'];
-const lastNames = ['Rakoto','Rabe','Rasoa','Ranaivo','Ravelo'];
+const firstNames = ['Andry','Nomena','Tiana','Lova','Hery','Miora','Fara','Ravo','Lalaina','Voahirana','Hasina','Mamy','Zo','Toky','Sitraka','Fenitra','Nirina','Onja','Soa','Vola'];
+const lastNames = ['Rakoto','Rabe','Rasoa','Ranaivo','Ravelo','Razafy','Andria','Rajao','Rakotoarisoa','Randria'];
 const storeSuffixes = ['Artisanat','Boutique','Atelier','Fivarotana','Crafts'];
 const storeName = (i: number) => `${firstNames[(i - 1) % firstNames.length]} ${storeSuffixes[Math.floor((i - 1) / firstNames.length) % storeSuffixes.length]}`;
 
@@ -88,8 +88,8 @@ export function seedBuyerData() {
 
   db.users.push(buyer, sellerUser, adminUser);
 
-  // 49 extra buyers
-  for (let i = 2; i <= 51; i++) {
+  // 99 extra buyers
+  for (let i = 2; i <= 101; i++) {
     const fn = firstNames[(i - 2) % firstNames.length];
     const ln = lastNames[Math.floor((i - 2) / firstNames.length) % lastNames.length];
     db.users.push({
@@ -119,7 +119,7 @@ export function seedBuyerData() {
   });
 
   // --- Stores (each store specializes in one category) ---
-  for (let i = 1; i <= 50; i++) {
+  for (let i = 1; i <= 100; i++) {
     const catIdx = (i - 1) % categories.length; // each category gets ~5 stores
     const catName = categories[catIdx];
     // variable product count per store: 5 to 14
@@ -155,8 +155,9 @@ export function seedBuyerData() {
       coverUrl: IMG(`store-cover-${i}`, 800, 300),
       verified: i % 3 === 0,
       rating: 3.5 + (i % 15) / 10,
+      reviewsCount: 10 + i * 3,
       productsCount: prodCount, // now variable per store
-      location: i % 2 === 0 ? 'Antananarivo' : 'Toamasina',
+      location: ['Antananarivo','Toamasina','Fianarantsoa','Mahajanga','Antsiranana','Toliara','Antsirabe','Morondava','Sambava','Manakara'][i % 10],
       joinedYear: '2024',
       followersCount: i * 5,
       description: `Handmade goods from ${storeName(i)}.`,
@@ -182,7 +183,7 @@ export function seedBuyerData() {
         storeName: storeName(i),
         categoryId: `cat-${catIdx + 1}`,
         categoryName: catName,
-        images: [{ path: IMG(`product-${productId}`, 400, 300), isDefault: true }, { path: IMG(`product-${productId}-2`, 400, 300), isDefault: false }],
+        images: [{ path: IMG(`product-${catName.toLowerCase()}-${productId}`, 400, 300), isDefault: true }, { path: IMG(`product-${catName.toLowerCase()}-${productId}-2`, 400, 300), isDefault: false }, { path: IMG(`product-${catName.toLowerCase()}-${productId}-3`, 400, 300), isDefault: false }],
         stock: 3 + (p % 20),
         tags: [catName.toLowerCase(), 'mock', `store${i}`],
         description: `Handcrafted ${productName} from ${storeName(i)}.`,
@@ -230,7 +231,7 @@ export function seedBuyerData() {
   db.sessions['buyer-1'] = [];
 
   // Orders (variable items per order)
-  for (let i = 1; i <= 50; i++) {
+  for (let i = 1; i <= 100; i++) {
     const prodIdx = (i - 1) % db.products.length;
     const prod = db.products[prodIdx];
     db.orders.push({

@@ -33,6 +33,7 @@ export type MockStore = {
   description: string;
   isOpen: boolean;
   sellerId: string;
+  specialtyCategory?: string;
 };
 
 export type MockProduct = {
