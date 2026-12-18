@@ -12,9 +12,10 @@ import {
   Star,
   Truck,
 } from 'lucide-react';
-import { catalogApi } from '../../lib/api/catalog';
-import { imageUrl, money } from '../../lib/format';
-import type { Product } from '../../lib/types';
+import { catalogApi, unwrap } from '../../lib/api/catalog';
+import { money, productImages } from '../../lib/format';
+import { StorageImage } from '../../components/ui/StorageImage';
+import type { Product, Review } from '../../lib/types';
 import {
   Button,
   SectionTitle,
@@ -34,11 +35,13 @@ export const ProductPage = () => {
   const { categories, stores } = useShop();
   const [product, setProduct] = useState<Product>();
   const [related, setRelated] = useState<Product[]>([]);
+  const [reviews, setReviews] = useState<Review[]>([]);
   useEffect(() => {
     if (!id) return;
     void Promise.all([
       catalogApi.product(id).then(setProduct),
       catalogApi.relatedProducts(id).then((value) => setRelated(value.data)),
+      catalogApi.productReviews(id, { limit: 20 }).then((value) => setReviews(unwrap(value))),
     ]);
   }, [id]);
   const [qty, setQty] = useState(1);
@@ -56,6 +59,7 @@ export const ProductPage = () => {
       </div>
     );
   const store = stores.find((s) => s.id === product.storeId)!;
+  const gallery = productImages(product.images);
   return (
     <div className="mx-auto w-[calc(100%-64px)] max-w-[1360px] pt-[49px] pb-[110px] max-[1100px]:w-[calc(100%-48px)] max-[800px]:w-[calc(100%-40px)] max-[800px]:max-w-[720px] max-[800px]:pt-[34px] max-[800px]:pb-[92px] max-[600px]:w-[calc(100%-32px)] max-[600px]:pt-[27px]">
       <div className="mb-[33px] flex flex-wrap items-center gap-2 text-[11px] text-[var(--color-ink-faint)] [&_span]:text-[var(--color-smart-blue-950)]">
@@ -68,28 +72,24 @@ export const ProductPage = () => {
       <div className="grid grid-cols-[minmax(0,1.04fr)_minmax(0,0.9fr)] gap-[7%] max-[800px]:block">
         <div>
           <div className="relative h-[560px] overflow-hidden bg-[var(--color-parchment-50)] max-[800px]:h-[420px]">
-            <img className="h-full w-full object-cover" src={imageUrl(product.images)} alt={product.name} />
+            <StorageImage className="h-full w-full object-cover" src={gallery[image] ?? gallery[0]} alt={product.name} />
             <span className="product-tag">{product.tags[0]}</span>
           </div>
           <div className="mt-3 flex gap-3">
-            <button
-              className={`h-[76px] w-[76px] overflow-hidden border-2 ${image === 0 ? 'border-[var(--color-smart-blue-950)]' : 'border-transparent'}`}
-              onClick={() => setImage(0)}
-              aria-label={t('Image principale')}
-            >
-              <img src={imageUrl(product.images)} alt="" />
-            </button>
-            <button
-              className={`h-[76px] w-[76px] overflow-hidden border-2 ${image === 1 ? 'border-[var(--color-smart-blue-950)]' : 'border-transparent'}`}
-              onClick={() => setImage(1)}
-              aria-label={t('Voir le détail')}
-            >
-              <img
-                src={imageUrl(product.images)}
-                alt=""
-                className="h-full w-full object-cover"
-              />
-            </button>
+            {gallery.map((path, index) => (
+              <button
+                key={`${path}-${index}`}
+                className={`h-[76px] w-[76px] overflow-hidden border-2 ${image === index ? 'border-[var(--color-smart-blue-950)]' : 'border-transparent'}`}
+                onClick={() => setImage(index)}
+                aria-label={t('Image {{n}}', { n: index + 1, defaultValue: `Image ${index + 1}` })}
+              >
+                <StorageImage
+                  src={path}
+                  alt=""
+                  className="h-full w-full object-cover"
+                />
+              </button>
+            ))}
           </div>
         </div>
         <div className="pt-2.5 max-[800px]:pt-10">
@@ -202,7 +202,7 @@ export const ProductPage = () => {
           </p>
         </div>
       </div>
-      <Reviews />
+      <Reviews reviews={reviews} />
       <section className="mt-20">
         <SectionTitle
           eyebrow="À DÉCOUVRIR AUSSI"

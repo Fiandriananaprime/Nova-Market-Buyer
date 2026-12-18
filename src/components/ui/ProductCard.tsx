@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Plus } from 'lucide-react';
 import type { ProductSummary } from '../../lib/types';
 import { imageUrl, money } from '../../lib/format';
+import { StorageImage } from './StorageImage';
 import { useShop } from '../ShopContext';
 import { FavoriteButton } from './FavoriteButton';
 import { Stars } from './Stars';
@@ -17,7 +18,7 @@ export const ProductCard = ({ product }: { product: ProductSummary }) => {
           aria-label={`Voir ${product.name}`}
           className="block h-full"
         >
-          <img
+          <StorageImage
             className="block h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.06]"
             src={imageUrl(product.images)}
             alt={product.name}
