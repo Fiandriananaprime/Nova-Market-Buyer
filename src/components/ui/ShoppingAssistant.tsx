@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { catalogApi } from '../../lib/api/catalog';
 import type { Product } from '../../lib/types';
 import { imageUrl, money } from '../../lib/format';
+import { StorageImage } from './StorageImage';
 import { AssistantOrb, type AssistantOrbState } from './AssistantOrb';
 
 type Position = { x: number; y: number };
@@ -370,7 +371,7 @@ export const ShoppingAssistant = () => {
                       onClick={closePanel}
                     >
                       {imageUrl(product.images) ? (
-                        <img
+                        <StorageImage
                           src={imageUrl(product.images)}
                           alt=""
                           loading="lazy"

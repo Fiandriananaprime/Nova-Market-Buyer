@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Lock } from 'lucide-react';
 import type { FormEvent } from 'react';
 import { Button, Select, useShop } from '../../components/ui';
 import { accountApi } from '../../lib/api';
@@ -158,9 +159,18 @@ export const PrivacyPage = () => {
       )}
       <div className="mt-7 border-t border-[var(--color-parchment-200)] pt-6">
         <h3>{t('Exporter mes données personnelles')}</h3>
-        <p>
-          La demande d'export n'est pas encore disponible.
-        </p>
+        <div
+          role="status"
+          className="mt-3 flex items-center gap-3 rounded-xl border border-dashed border-[var(--color-parchment-200)] bg-[var(--color-parchment-50)] p-4 text-[var(--color-ink-subtle)]"
+        >
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--color-parchment-100)]">
+            <Lock className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <span>
+            <strong className="block text-sm">{t('common:comingSoon')}</strong>
+            <small className="block text-xs opacity-80">{t('common:comingSoonDescription')}</small>
+          </span>
+        </div>
       </div>
     </div>
   );

@@ -19,18 +19,23 @@ export const Reviews = ({
     () => reviews.filter((review) => rating === 'all' || review.rating === +rating),
     [rating, reviews],
   );
+  const averageRating = reviews.length
+    ? (reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length).toFixed(1)
+    : null;
 
   return (
     <section className="my-20">
       <SectionTitle eyebrow="LES AVIS" title={title} />
       <div className="my-[30px] flex items-center gap-[30px] bg-[var(--color-parchment-50)] p-[27px] max-[600px]:p-[17px]">
         <div className="border-r border-[var(--color-parchment-200)] pr-[27px] font-['Playfair_Display'] text-[47px] font-medium max-[600px]:pr-[17px] max-[600px]:text-[37px]">
-          4.9<span className="font-['DM_Sans'] text-[17px] font-normal text-[var(--color-ink-faint)]">/ 5</span>
-          <small className="block font-['DM_Sans'] text-[16px] tracking-[4px] text-[var(--color-parchment-600)]">★★★★★</small>
+          {averageRating ?? '—'}<span className="font-['DM_Sans'] text-[17px] font-normal text-[var(--color-ink-faint)]">{averageRating ? ' / 5' : ''}</span>
+          <small className="block font-['DM_Sans'] text-[16px] tracking-[4px] text-[var(--color-parchment-600)]">
+            {averageRating ? '★'.repeat(Math.round(Number(averageRating))).padEnd(5, '☆') : '☆☆☆☆☆'}
+          </small>
         </div>
         <div>
           <strong className="font-['Playfair_Display'] text-[19px] font-medium">
-            Une expérience appréciée
+            {reviews.length ? `${reviews.length} avis client${reviews.length > 1 ? 's' : ''}` : 'Aucun avis pour le moment'}
           </strong>
           <p className="mt-1.5 text-[12px] text-[var(--color-ink-subtle)]">
             Des retours sincères de notre communauté.

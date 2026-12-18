@@ -72,7 +72,9 @@
     "modelLoading": {
       "label": "Mampiditra ny maodely 3D",
       "message": "Manomana ny NovaMarket ho anao…"
-    }
+    },
+    "comingSoon": "Ho avy tsy ho ela",
+    "comingSoonDescription": "Ho azo atao tsy ho ela ity fitaovana ity."
   },
   "home": {
     "hero": {
@@ -750,6 +752,132 @@
     "La connexion externe n’est pas disponible pour le moment.": "Tsy misy amin'izao fotoana izao ny fidirana ivelany.",
     "La connexion externe a échoué. Réessayez.": "Tsy nahomby ny fidirana ivelany. Andramo indray.",
     "Profil indisponible": "Tsy misy ny mombamomba",
-    "Chargement de votre compte...": "Maka ny kaontinao..."
+    "Chargement de votre compte...": "Maka ny kaontinao...",
+    "Aller au contenu principal": "Mankany amin’ny votoaty fototra",
+    "Navigation mobile": "Fifindran’ny finday",
+    "Chargement de votre compte": {
+      "": {
+        "": {
+          "": "Eo am-pakàna ny kaontinao..."
+        }
+      }
+    },
+    "Vos destinations préférées, toujours prêtes": {
+      "": "Ny toerana tianao indrindra, vonona mandrakariva."
+    },
+    "Chargement des adresses": {
+      "": {
+        "": {
+          "": "Eo am-pakàna ny adiresy..."
+        }
+      }
+    },
+    "Adresse": "Adiresy",
+    "Nouvelle adresse": "Adiresy vaovao",
+    "Faites de NovaMarket un espace qui vous ressemble": {
+      "": "Ataovy toerana mifanaraka aminao ny NovaMarket."
+    },
+    "Enregistrement": {
+      "": {
+        "": {
+          "": "Eo am-pitehirizana..."
+        }
+      }
+    },
+    "Vos données, vos choix": {
+      "": "Ny angonao, ny safidinao."
+    },
+    "Gardez le contrôle de vos accès et de vos informations": {
+      "": "Tazony ny fifehezana ny fidiranao sy ny mombamomba anao."
+    },
+    "{{count}} session(s)": "{{count}} sesiona",
+    "Les autres sessions ont été fermées": {
+      "": "Nohidiana ny sesiona hafa."
+    },
+    "Impossible de fermer les autres sessions": {
+      "": "Tsy afaka manidy ny sesiona hafa."
+    },
+    "Fermeture": {
+      "": {
+        "": {
+          "": "Eo am-panidiana..."
+        }
+      }
+    },
+    "Fermer les autres sessions": "Hidio ny sesiona hafa",
+    "Session actuelle": "Sesiona ankehitriny",
+    "Révoquer": "Ario",
+    "Si un compte correspond à ces informations, les instructions ont été envoyées": {
+      "": "Raha misy kaonty mifanaraka amin’ireto fampahalalana ireto dia nalefa ny torolalana."
+    },
+    "Votre prochaine découverte commence ici": {
+      "": "Eto no manomboka ny fikarohanao manaraka."
+    },
+    "MON ESPACE NOVAMARKET": "NY SEHATRO NOVAMARKET",
+    "Moyen de contact": "Fomba fifandraisana",
+    "Masquer le mot de passe": "Afeno ny tenimiafina",
+    "Afficher le mot de passe": "Asehoy ny tenimiafina",
+    "Calculée à l’étape suivante": "Kajiana amin’ny dingana manaraka",
+    "Paiement sécurisé et boutiques vérifiées": "Fandoavam-bola azo antoka sy fivarotana voamarina",
+    "Choisissez une adresse enregistrée": {
+      "": "Safidio ny adiresy voatahiry."
+    },
+    "La meilleure option selon votre envie": {
+      "": "Ny safidy tsara indrindra araka ny filanao."
+    },
+    "Choisissez votre moyen de paiement préféré": {
+      "": "Safidio ny fomba fandoavam-bola tianao."
+    },
+    "Vérifiez les détails de votre commande avant de confirmer": {
+      "": "Hamarino ny antsipirian’ny baikonao alohan’ny hanamafisana."
+    },
+    "Instructions pour la livraison": {
+      "": {
+        "": {
+          "": "Torolalana ho an’ny fandefasana..."
+        }
+      }
+    },
+    "Image {{n}}": "Sary {{n}}",
+    "Choisi avec intention": {
+      "": "Voasafidy amim-pahatsiarovana."
+    },
+    "Des rencontres, des savoir-faire et des objets qui comptent": {
+      "": "Fihaonana, fahaizana ary zavatra manan-danja."
+    },
+    "BIENVENUE CHEZ NOUS": "TONGASO ETY AMINAY",
+    "Réponse de la boutique": "Valin’ny fivarotana",
+    "L’histoire de cette pièce": "Ny tantaran’ity zavatra ity",
+    "Votre commande avance": "Mandroso ny baikonao",
+    "Livraison & paiement": "Fandefasana & fandoavam-bola",
+    "Chargement des paramètres de sécurité": {
+      "": {
+        "": {
+          "": "Eo am-pakàna ny fandrindrana fiarovana..."
+        }
+      }
+    },
+    "Vérification de l’e-mail": "Fanamarinana ny mailaka",
+    "Chargement de vos paramètres": {
+      "": {
+        "": {
+          "": "Eo am-pakàna ny fandrindranao..."
+        }
+      }
+    },
+    "Chargement des moyens de paiement": {
+      "": {
+        "": {
+          "": "Eo am-pakàna ny fomba fandoavam-bola..."
+        }
+      }
+    },
+    "Impossible de charger les informations du compte": {
+      "": "Tsy afaka maka ny mombamomba ny kaonty."
+    },
+    "Cette page s’est égarée": "Very ity pejy ity",
+    "NOVA MARKETPLACE": "NOVA MARKETPLACE",
+    "Suivez vos commandes en temps réel": "Araho ny baikonao amin’ny fotoana tena izy",
+    "Retrouvez vos favoris sur tous vos appareils": "Hita amin’ny fitaovanao rehetra ny tianao"
   }
 }
