@@ -98,7 +98,7 @@ export const accountHandlers = [
         id: `ci-${Date.now()}`,
         productId: p.id,
         productName: p.name,
-        image: Array.isArray(p.images) ? p.images[0]?.url ?? '' : p.images,
+        image: Array.isArray(p.images) ? (p.images[0]?.path ?? p.images[0] ?? '') : p.images,
         price: p.price,
         qty: body.qty ?? 1,
         sellerName: p.storeName,
