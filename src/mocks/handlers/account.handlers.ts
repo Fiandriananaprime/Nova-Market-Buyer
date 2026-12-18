@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '../utils/api';
 import { http, HttpResponse } from 'msw';
 import { db, currentUserId, findUser } from '../utils/mock-db';
 import { notFound } from '../utils/responses';
@@ -5,13 +6,13 @@ import { notFound } from '../utils/responses';
 const uid = () => currentUserId.value;
 
 export const accountHandlers = [
-  http.get('/account/profile', () => {
+  http.get(`${API_ORIGIN}/account/profile`, () => {
     const u = findUser(uid());
     if (!u) return notFound();
     const { password, ...safe } = u;
     return HttpResponse.json(safe);
   }),
-  http.patch('/account/profile', async ({ request }) => {
+  http.patch(`${API_ORIGIN}/account/profile`, async ({ request }) => {
     const body = (await request.json()) as any;
     const u = findUser(uid());
     if (!u) return notFound();
@@ -19,32 +20,32 @@ export const accountHandlers = [
     const { password, ...safe } = u;
     return HttpResponse.json(safe);
   }),
-  http.get('/account/security', () => HttpResponse.json({
+  http.get(`${API_ORIGIN}/account/security`, () => HttpResponse.json({
     twoFactorEnabled: false,
     emailVerified: true,
     phoneVerified: true,
     passwordLastChangedAt: new Date().toISOString(),
     lastLoginAt: new Date().toISOString(),
   })),
-  http.get('/account/sessions', () => HttpResponse.json({ sessions: db.sessions[uid()] ?? [] })),
-  http.delete('/account/sessions/:id', () => new HttpResponse(null, { status: 204 })),
-  http.delete('/account/sessions', () => new HttpResponse(null, { status: 204 })),
-  http.get('/account/privacy', () => HttpResponse.json({ profileVisibility: 'public', dataSharing: true })),
-  http.put('/account/privacy', async ({ request }) => {
+  http.get(`${API_ORIGIN}/account/sessions`, () => HttpResponse.json({ sessions: db.sessions[uid()] ?? [] })),
+  http.delete(`${API_ORIGIN}/account/sessions/:id`, () => new HttpResponse(null, { status: 204 })),
+  http.delete(`${API_ORIGIN}/account/sessions`, () => new HttpResponse(null, { status: 204 })),
+  http.get(`${API_ORIGIN}/account/privacy`, () => HttpResponse.json({ profileVisibility: 'public', dataSharing: true })),
+  http.put(`${API_ORIGIN}/account/privacy`, async ({ request }) => {
     const body = await request.json();
     return HttpResponse.json(body);
   }),
-  http.get('/account/consents', () => HttpResponse.json({ marketings: true, analytics: true, personnalization: true })),
-  http.patch('/account/consents', async ({ request }) => {
+  http.get(`${API_ORIGIN}/account/consents`, () => HttpResponse.json({ marketings: true, analytics: true, personnalization: true })),
+  http.patch(`${API_ORIGIN}/account/consents`, async ({ request }) => {
     const body = await request.json();
     return HttpResponse.json(body);
   }),
-  http.post('/account/2fa/setup', () => HttpResponse.json({ secret: 'MOCKSECRET', otpauthUrl: 'otpauth://totp/Nova?secret=MOCKSECRET', qrCodeUrl: '' })),
-  http.post('/account/2fa/verify', () => new HttpResponse(null, { status: 204 })),
-  http.delete('/account/2fa', () => new HttpResponse(null, { status: 204 })),
-  http.post('/account/2fa/recovery-codes', () => HttpResponse.json({ recoveryCodes: ['AAAA-BBBB', 'CCCC-DDDD'] })),
+  http.post(`${API_ORIGIN}/account/2fa/setup`, () => HttpResponse.json({ secret: 'MOCKSECRET', otpauthUrl: 'otpauth://totp/Nova?secret=MOCKSECRET', qrCodeUrl: '' })),
+  http.post(`${API_ORIGIN}/account/2fa/verify`, () => new HttpResponse(null, { status: 204 })),
+  http.delete(`${API_ORIGIN}/account/2fa`, () => new HttpResponse(null, { status: 204 })),
+  http.post(`${API_ORIGIN}/account/2fa/recovery-codes`, () => HttpResponse.json({ recoveryCodes: ['AAAA-BBBB', 'CCCC-DDDD'] })),
 
-  http.get('/account/notifications', ({ request }) => {
+  http.get(`${API_ORIGIN}/account/notifications`, ({ request }) => {
     const url = new URL(request.url);
     const page = Number(url.searchParams.get('page') || '1');
     const limit = Number(url.searchParams.get('limit') || '20');
@@ -53,23 +54,23 @@ export const accountHandlers = [
     const data = list.slice((page - 1) * limit, page * limit);
     return HttpResponse.json({ data, meta: { page, limit, total, totalPages: Math.max(1, Math.ceil(total / limit)) } });
   }),
-  http.patch('/account/notifications/:id', ({ params }) => {
+  http.patch(`${API_ORIGIN}/account/notifications/:id`, ({ params }) => {
     const list = db.notifications[uid()] ?? [];
     const n = list.find((x) => x.id === params.id);
     if (n) n.read = true;
     return new HttpResponse(null, { status: 204 });
   }),
-  http.patch('/account/notifications', () => {
+  http.patch(`${API_ORIGIN}/account/notifications`, () => {
     (db.notifications[uid()] ?? []).forEach((n) => (n.read = true));
     return new HttpResponse(null, { status: 204 });
   }),
-  http.delete('/account/notifications/:id', ({ params }) => {
+  http.delete(`${API_ORIGIN}/account/notifications/:id`, ({ params }) => {
     db.notifications[uid()] = (db.notifications[uid()] ?? []).filter((n) => n.id !== params.id);
     return new HttpResponse(null, { status: 204 });
   }),
 
   // cart
-  http.get('/cart', () => {
+  http.get(`${API_ORIGIN}/cart`, () => {
     const cart = db.carts[uid()] ?? { items: [], subtotal: 0 };
     const items = cart.items.map((it: any) => ({
       id: it.id,
@@ -85,7 +86,7 @@ export const accountHandlers = [
     const subtotal = items.reduce((s: number, it: any) => s + it.price * it.qty, 0);
     return HttpResponse.json({ items, subtotal });
   }),
-  http.post('/cart/items', async ({ request }) => {
+  http.post(`${API_ORIGIN}/cart/items`, async ({ request }) => {
     const body = (await request.json()) as any;
     const p = db.products.find((x) => x.id === body.productId);
     if (!p) return notFound();
@@ -106,7 +107,7 @@ export const accountHandlers = [
     db.carts[uid()] = cart;
     return new HttpResponse(null, { status: 204 });
   }),
-  http.patch('/cart/items/:id', async ({ params, request }) => {
+  http.patch(`${API_ORIGIN}/cart/items/:id`, async ({ params, request }) => {
     const body = (await request.json()) as any;
     const cart = db.carts[uid()];
     if (!cart) return notFound();
@@ -115,12 +116,12 @@ export const accountHandlers = [
     it.qty = body.qty;
     return new HttpResponse(null, { status: 204 });
   }),
-  http.delete('/cart/items/:id', ({ params }) => {
+  http.delete(`${API_ORIGIN}/cart/items/:id`, ({ params }) => {
     const cart = db.carts[uid()];
     if (cart) cart.items = cart.items.filter((x: any) => x.id !== params.id);
     return new HttpResponse(null, { status: 204 });
   }),
-  http.delete('/cart', () => {
+  http.delete(`${API_ORIGIN}/cart`, () => {
     db.carts[uid()] = { items: [], subtotal: 0 };
     return new HttpResponse(null, { status: 204 });
   }),
