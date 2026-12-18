@@ -87,7 +87,7 @@ export const buyerHandlers = [
         reviewCount: p.reviewsCount,
         storeName: p.storeName,
         storeId: p.storeId,
-        image: Array.isArray(p.images) ? p.images[0]?.url ?? '' : p.images,
+        image: Array.isArray(p.images) ? (p.images[0]?.path ?? p.images[0] ?? '') : p.images,
       }));
     return HttpResponse.json(items);
   }),
