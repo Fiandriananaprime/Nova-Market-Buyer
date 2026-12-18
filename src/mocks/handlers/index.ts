@@ -1,3 +1,4 @@
+import '../data/seed';
 import { authHandlers } from './auth.handlers';
 import { catalogHandlers } from './catalog.handlers';
 import { buyerHandlers } from './buyer.handlers';
