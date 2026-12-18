@@ -11,6 +11,7 @@ import {
 } from '../../components/ui';
 import { useTranslation } from 'react-i18next';
 import { imageUrl } from '../../lib/format';
+import { StorageImage } from '../../components/ui/StorageImage';
 export const FavoritesPage = () => {
   const { t } = useTranslation();
   const { favorites, favoriteProducts, followed, stores } = useShop();
@@ -46,7 +47,7 @@ export const FavoritesPage = () => {
               >
                 <div className="relative aspect-[0.94] overflow-hidden rounded-[18px] bg-[var(--color-parchment-50)]">
                   <Link to={`/products/${product.id}`} className="block h-full">
-                    <img
+                    <StorageImage
                       className="block h-full w-full object-cover"
                       src={imageUrl(product.image)}
                       alt={product.name}

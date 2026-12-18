@@ -1,4 +1,8 @@
-export type ProductVariant = { name: string; values: string[] };
+import type { ProductImage, ProductVariant as SharedProductVariant } from '@Fiandriananaprime/nova_api_type/products';
+
+export type { ProductImage };
+export type ProductVariant = Required<Pick<SharedProductVariant, 'name' | 'values'>>;
+
 export type Product = {
   id: string;
   name: string;
@@ -10,7 +14,7 @@ export type Product = {
   storeName: string;
   categoryId: string;
   categoryName?: string;
-  images: string | { url: string; isDefault?: boolean }[];
+  images: ProductImage[] | string;
   stock: number;
   tags: string[];
   description: string;

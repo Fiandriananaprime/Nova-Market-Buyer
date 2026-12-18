@@ -72,7 +72,9 @@
     "modelLoading": {
       "label": "Loading the 3D model",
       "message": "Getting your NovaMarket experience ready…"
-    }
+    },
+    "comingSoon": "Coming soon",
+    "comingSoonDescription": "This feature will be available soon."
   },
   "home": {
     "hero": {
@@ -680,7 +682,7 @@
     "Cette page s’est égarée": "This page got lost",
     "Créer un compte": "Create an account",
     "Retour à la boutique": "Back to the store",
-    "MON ESPACE NOVAMARKET": "MY NOVAMARKET ACCOUNT",
+    "MON ESPACE NOVAMARKET": "MY NOVAMARKET SPACE",
     "NOVA MARKETPLACE": "NOVA MARKETPLACE",
     "Votre prochaine découverte commence ici.": "Your next discovery starts here.",
     "vous@exemple.mg ou +261...": "you@example.mg or +261...",
@@ -767,6 +769,93 @@
     "La connexion externe n’est pas disponible pour le moment.": "External sign-in is not available right now.",
     "La connexion externe a échoué. Réessayez.": "External sign-in failed. Please try again.",
     "Profil indisponible": "Profile unavailable",
-    "Chargement de votre compte...": "Loading your account..."
+    "Chargement de votre compte...": "Loading your account...",
+    "Aller au contenu principal": "Skip to main content",
+    "Navigation mobile": "Mobile navigation",
+    "Chargement de votre compte": {
+      "": {
+        "": {
+          "": "Loading your account..."
+        }
+      }
+    },
+    "Vos destinations préférées, toujours prêtes": {
+      "": "Your favorite destinations, always ready."
+    },
+    "Chargement des adresses": {
+      "": {
+        "": {
+          "": "Loading addresses..."
+        }
+      }
+    },
+    "Nouvelle adresse": "New address",
+    "Faites de NovaMarket un espace qui vous ressemble": {
+      "": "Make NovaMarket a space that feels like you."
+    },
+    "Enregistrement": {
+      "": {
+        "": {
+          "": "Saving..."
+        }
+      }
+    },
+    "Vos données, vos choix": {
+      "": "Your data, your choices."
+    },
+    "Gardez le contrôle de vos accès et de vos informations": {
+      "": "Stay in control of your access and your information."
+    },
+    "{{count}} session(s)": "{{count}} session(s)",
+    "Les autres sessions ont été fermées": {
+      "": "Other sessions have been closed."
+    },
+    "Impossible de fermer les autres sessions": {
+      "": "Unable to close other sessions."
+    },
+    "Fermeture": {
+      "": {
+        "": {
+          "": "Closing..."
+        }
+      }
+    },
+    "Fermer les autres sessions": "Close other sessions",
+    "Session actuelle": "Current session",
+    "Révoquer": "Revoke",
+    "Si un compte correspond à ces informations, les instructions ont été envoyées": {
+      "": "If an account matches this information, instructions have been sent."
+    },
+    "Votre prochaine découverte commence ici": {
+      "": "Your next discovery starts here."
+    },
+    "Moyen de contact": "Contact method",
+    "Masquer le mot de passe": "Hide password",
+    "Afficher le mot de passe": "Show password",
+    "Choisissez une adresse enregistrée": {
+      "": "Choose a saved address."
+    },
+    "La meilleure option selon votre envie": {
+      "": "The best option for your needs."
+    },
+    "Choisissez votre moyen de paiement préféré": {
+      "": "Choose your preferred payment method."
+    },
+    "Vérifiez les détails de votre commande avant de confirmer": {
+      "": "Check your order details before confirming."
+    },
+    "Instructions pour la livraison": {
+      "": {
+        "": {
+          "": "Delivery instructions..."
+        }
+      }
+    },
+    "Image {{n}}": "Image {{n}}",
+    "Choisi avec intention": {
+      "": "Chosen with intention."
+    },
+    "Suivez vos commandes en temps réel": "Track your orders in real time",
+    "Retrouvez vos favoris sur tous vos appareils": "Find your favorites on all your devices"
   }
 }

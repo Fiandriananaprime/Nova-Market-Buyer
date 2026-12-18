@@ -10,12 +10,17 @@ export const date = (value: string) =>
     dateStyle: 'medium',
   }).format(new Date(value));
 
-export const imageUrl = (
-  image: string | { url: string; isDefault?: boolean }[] | undefined,
-): string | undefined => {
-  const url =
-    typeof image === 'string'
-      ? image
-      : image?.find((item) => item.isDefault)?.url || image?.[0]?.url;
-  return url?.trim() || undefined;
+export const productImages = (
+  image: string | { path: string; isDefault?: boolean }[] | undefined,
+): string[] => {
+  if (!image) return [];
+  if (typeof image === 'string') return image.trim() ? [image.trim()] : [];
+  return [...image]
+    .sort((a, b) => Number(Boolean(b.isDefault)) - Number(Boolean(a.isDefault)))
+    .map((item) => item.path?.trim())
+    .filter((path): path is string => Boolean(path));
 };
+
+export const imageUrl = (
+  image: string | { path: string; isDefault?: boolean }[] | undefined,
+): string | undefined => productImages(image)[0];

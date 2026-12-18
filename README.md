@@ -73,3 +73,9 @@ L'application consomme l'API NovaMarket via `VITE_API_URL`. Copiez
 `.env.example` vers `.env` et renseignez l'URL de l'API avant de démarrer
 l'application. Les données affichées proviennent des services backend, et non
 de données de démonstration locales.
+
+## Shared contracts
+
+- `@Fiandriananaprime/nova_api_type` is pinned to exact version `2.0.1` for shared API types.
+- Product images are resolved from Firebase Storage paths with `getDownloadURL`.
+- Install with `npm ci` (read access to GitHub Packages required). Verify with `npm test` and `npm run build`.
